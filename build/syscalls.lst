@@ -1,0 +1,1160 @@
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.arch armv7-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"syscalls.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Core/Src/syscalls.c"
+  18              		.section	.text.initialise_monitor_handles,"ax",%progbits
+  19              		.align	1
+  20              		.global	initialise_monitor_handles
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	initialise_monitor_handles:
+  26              	.LFB90:
+   1:Core/Src/syscalls.c **** /**
+   2:Core/Src/syscalls.c ****    Support files for GNU libc.  Files in the system namespace go here.
+   3:Core/Src/syscalls.c ****    Files in the C namespace (ie those that do not start with an
+   4:Core/Src/syscalls.c ****    underscore) go in .c.
+   5:Core/Src/syscalls.c **** **/
+   6:Core/Src/syscalls.c **** 
+   7:Core/Src/syscalls.c **** /**
+   8:Core/Src/syscalls.c ****  * @file      syscalls.c
+   9:Core/Src/syscalls.c ****  **/
+  10:Core/Src/syscalls.c **** 
+  11:Core/Src/syscalls.c **** /* Includes */
+  12:Core/Src/syscalls.c **** #include <sys/stat.h>
+  13:Core/Src/syscalls.c **** #include <stdlib.h>
+  14:Core/Src/syscalls.c **** #include <errno.h>
+  15:Core/Src/syscalls.c **** #include <stdio.h>
+  16:Core/Src/syscalls.c **** #include <signal.h>
+  17:Core/Src/syscalls.c **** #include <time.h>
+  18:Core/Src/syscalls.c **** #include <sys/time.h>
+  19:Core/Src/syscalls.c **** #include <sys/times.h>
+  20:Core/Src/syscalls.c **** #include "usart.h"
+  21:Core/Src/syscalls.c **** 
+  22:Core/Src/syscalls.c **** /* Variables */
+  23:Core/Src/syscalls.c **** // #undef errno
+  24:Core/Src/syscalls.c **** extern int errno;
+  25:Core/Src/syscalls.c **** extern int __io_putchar(int ch) __attribute__((weak));
+  26:Core/Src/syscalls.c **** extern int __io_getchar(void) __attribute__((weak));
+  27:Core/Src/syscalls.c **** 
+  28:Core/Src/syscalls.c **** register char *stack_ptr asm("sp");
+  29:Core/Src/syscalls.c **** 
+  30:Core/Src/syscalls.c **** char *__env[1] = {0};
+  31:Core/Src/syscalls.c **** char **environ = __env;
+  32:Core/Src/syscalls.c **** 
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 2
+
+
+  33:Core/Src/syscalls.c **** /* Functions */
+  34:Core/Src/syscalls.c **** void initialise_monitor_handles()
+  35:Core/Src/syscalls.c **** {
+  27              		.loc 1 35 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31              		@ link register save eliminated.
+  36:Core/Src/syscalls.c **** }
+  32              		.loc 1 36 1 view .LVU1
+  33 0000 7047     		bx	lr
+  34              		.cfi_endproc
+  35              	.LFE90:
+  37              		.section	.text._getpid,"ax",%progbits
+  38              		.align	1
+  39              		.global	_getpid
+  40              		.syntax unified
+  41              		.thumb
+  42              		.thumb_func
+  44              	_getpid:
+  45              	.LFB91:
+  37:Core/Src/syscalls.c **** 
+  38:Core/Src/syscalls.c **** int _getpid(void)
+  39:Core/Src/syscalls.c **** {
+  46              		.loc 1 39 1 view -0
+  47              		.cfi_startproc
+  48              		@ args = 0, pretend = 0, frame = 0
+  49              		@ frame_needed = 0, uses_anonymous_args = 0
+  50              		@ link register save eliminated.
+  40:Core/Src/syscalls.c ****   return 1;
+  51              		.loc 1 40 3 view .LVU3
+  41:Core/Src/syscalls.c **** }
+  52              		.loc 1 41 1 is_stmt 0 view .LVU4
+  53 0000 0120     		movs	r0, #1
+  54 0002 7047     		bx	lr
+  55              		.cfi_endproc
+  56              	.LFE91:
+  58              		.section	.text._kill,"ax",%progbits
+  59              		.align	1
+  60              		.global	_kill
+  61              		.syntax unified
+  62              		.thumb
+  63              		.thumb_func
+  65              	_kill:
+  66              	.LVL0:
+  67              	.LFB92:
+  42:Core/Src/syscalls.c **** 
+  43:Core/Src/syscalls.c **** int _kill(int pid, int sig)
+  44:Core/Src/syscalls.c **** {
+  68              		.loc 1 44 1 is_stmt 1 view -0
+  69              		.cfi_startproc
+  70              		@ args = 0, pretend = 0, frame = 0
+  71              		@ frame_needed = 0, uses_anonymous_args = 0
+  72              		.loc 1 44 1 is_stmt 0 view .LVU6
+  73 0000 08B5     		push	{r3, lr}
+  74              	.LCFI0:
+  75              		.cfi_def_cfa_offset 8
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 3
+
+
+  76              		.cfi_offset 3, -8
+  77              		.cfi_offset 14, -4
+  45:Core/Src/syscalls.c ****   errno = EINVAL;
+  78              		.loc 1 45 3 is_stmt 1 view .LVU7
+  79 0002 FFF7FEFF 		bl	__errno
+  80              	.LVL1:
+  81              		.loc 1 45 9 is_stmt 0 view .LVU8
+  82 0006 1623     		movs	r3, #22
+  83 0008 0360     		str	r3, [r0]
+  46:Core/Src/syscalls.c ****   return -1;
+  84              		.loc 1 46 3 is_stmt 1 view .LVU9
+  47:Core/Src/syscalls.c **** }
+  85              		.loc 1 47 1 is_stmt 0 view .LVU10
+  86 000a 4FF0FF30 		mov	r0, #-1
+  87 000e 08BD     		pop	{r3, pc}
+  88              		.cfi_endproc
+  89              	.LFE92:
+  91              		.section	.text._exit,"ax",%progbits
+  92              		.align	1
+  93              		.global	_exit
+  94              		.syntax unified
+  95              		.thumb
+  96              		.thumb_func
+  98              	_exit:
+  99              	.LVL2:
+ 100              	.LFB93:
+  48:Core/Src/syscalls.c **** 
+  49:Core/Src/syscalls.c **** void _exit(int status)
+  50:Core/Src/syscalls.c **** {
+ 101              		.loc 1 50 1 is_stmt 1 view -0
+ 102              		.cfi_startproc
+ 103              		@ Volatile: function does not return.
+ 104              		@ args = 0, pretend = 0, frame = 0
+ 105              		@ frame_needed = 0, uses_anonymous_args = 0
+ 106              		.loc 1 50 1 is_stmt 0 view .LVU12
+ 107 0000 08B5     		push	{r3, lr}
+ 108              	.LCFI1:
+ 109              		.cfi_def_cfa_offset 8
+ 110              		.cfi_offset 3, -8
+ 111              		.cfi_offset 14, -4
+  51:Core/Src/syscalls.c ****   _kill(status, -1);
+ 112              		.loc 1 51 3 is_stmt 1 view .LVU13
+ 113 0002 4FF0FF31 		mov	r1, #-1
+ 114 0006 FFF7FEFF 		bl	_kill
+ 115              	.LVL3:
+ 116              	.L6:
+  52:Core/Src/syscalls.c ****   while (1)
+ 117              		.loc 1 52 3 discriminator 1 view .LVU14
+  53:Core/Src/syscalls.c ****   {
+  54:Core/Src/syscalls.c ****   } /* Make sure we hang here */
+ 118              		.loc 1 54 3 discriminator 1 view .LVU15
+  52:Core/Src/syscalls.c ****   while (1)
+ 119              		.loc 1 52 9 discriminator 1 view .LVU16
+ 120 000a FEE7     		b	.L6
+ 121              		.cfi_endproc
+ 122              	.LFE93:
+ 124              		.section	.text.__io_putchar,"ax",%progbits
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 4
+
+
+ 125              		.align	1
+ 126              		.weak	__io_putchar
+ 127              		.syntax unified
+ 128              		.thumb
+ 129              		.thumb_func
+ 131              	__io_putchar:
+ 132              	.LVL4:
+ 133              	.LFB96:
+  55:Core/Src/syscalls.c **** }
+  56:Core/Src/syscalls.c **** 
+  57:Core/Src/syscalls.c **** /* Functions */
+  58:Core/Src/syscalls.c **** __attribute__((weak)) int _read(int file, char *ptr, int len)
+  59:Core/Src/syscalls.c **** {
+  60:Core/Src/syscalls.c ****   (void)file;
+  61:Core/Src/syscalls.c ****   int DataIdx;
+  62:Core/Src/syscalls.c **** 
+  63:Core/Src/syscalls.c ****   for (DataIdx = 0; DataIdx < len; DataIdx++)
+  64:Core/Src/syscalls.c ****   {
+  65:Core/Src/syscalls.c ****     *ptr++ = __io_getchar();
+  66:Core/Src/syscalls.c ****   }
+  67:Core/Src/syscalls.c **** 
+  68:Core/Src/syscalls.c ****   return len;
+  69:Core/Src/syscalls.c **** }
+  70:Core/Src/syscalls.c **** 
+  71:Core/Src/syscalls.c **** __attribute__((weak)) int _write(int file, char *ptr, int len)
+  72:Core/Src/syscalls.c **** {
+  73:Core/Src/syscalls.c ****   (void)file;
+  74:Core/Src/syscalls.c ****   int DataIdx;
+  75:Core/Src/syscalls.c **** 
+  76:Core/Src/syscalls.c ****   for (DataIdx = 0; DataIdx < len; DataIdx++)
+  77:Core/Src/syscalls.c ****   {
+  78:Core/Src/syscalls.c ****     __io_putchar(*ptr++);
+  79:Core/Src/syscalls.c ****   }
+  80:Core/Src/syscalls.c ****   return len;
+  81:Core/Src/syscalls.c **** }
+  82:Core/Src/syscalls.c **** 
+  83:Core/Src/syscalls.c **** // 条件编译
+  84:Core/Src/syscalls.c **** #ifdef __GNUC__
+  85:Core/Src/syscalls.c **** #define PUTCHAR_PROTOTYPE int __io_putchar(int ch)
+  86:Core/Src/syscalls.c **** #define GETCHAR_PROTOTYPE int __io_getchar(void)
+  87:Core/Src/syscalls.c **** #else
+  88:Core/Src/syscalls.c **** #define PUTCHAR_PROTOTYPE int fputc(int ch, FILE *f)
+  89:Core/Src/syscalls.c **** #define GETCHAR_PROTOTYPE int fgetc(FILE *f)
+  90:Core/Src/syscalls.c **** #endif /* __GNUC__ */
+  91:Core/Src/syscalls.c **** 
+  92:Core/Src/syscalls.c **** /* 使用GCC编译器时，调用 _write 和 _read */
+  93:Core/Src/syscalls.c **** /* #ifdef __GNUC__ */
+  94:Core/Src/syscalls.c **** /**
+  95:Core/Src/syscalls.c ****  * 函数功能: 重定向 c库函数 printf到 DEBUG_USARTx
+  96:Core/Src/syscalls.c ****  * 输入参数: 无
+  97:Core/Src/syscalls.c ****  * 返 回 值: 无
+  98:Core/Src/syscalls.c ****  * 说    明：无
+  99:Core/Src/syscalls.c ****  */
+ 100:Core/Src/syscalls.c **** PUTCHAR_PROTOTYPE
+ 101:Core/Src/syscalls.c **** {
+ 134              		.loc 1 101 1 view -0
+ 135              		.cfi_startproc
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 5
+
+
+ 136              		@ args = 0, pretend = 0, frame = 8
+ 137              		@ frame_needed = 0, uses_anonymous_args = 0
+ 138              		.loc 1 101 1 is_stmt 0 view .LVU18
+ 139 0000 00B5     		push	{lr}
+ 140              	.LCFI2:
+ 141              		.cfi_def_cfa_offset 4
+ 142              		.cfi_offset 14, -4
+ 143 0002 83B0     		sub	sp, sp, #12
+ 144              	.LCFI3:
+ 145              		.cfi_def_cfa_offset 16
+ 146 0004 0190     		str	r0, [sp, #4]
+ 102:Core/Src/syscalls.c ****   HAL_UART_Transmit(&huart1, (uint8_t *)&ch, 1, 0xFFFF); // 阻塞式无限等待
+ 147              		.loc 1 102 3 is_stmt 1 view .LVU19
+ 148 0006 4FF6FF73 		movw	r3, #65535
+ 149 000a 0122     		movs	r2, #1
+ 150 000c 01A9     		add	r1, sp, #4
+ 151 000e 0348     		ldr	r0, .L10
+ 152              	.LVL5:
+ 153              		.loc 1 102 3 is_stmt 0 view .LVU20
+ 154 0010 FFF7FEFF 		bl	HAL_UART_Transmit
+ 155              	.LVL6:
+ 103:Core/Src/syscalls.c **** 
+ 104:Core/Src/syscalls.c ****   return ch;
+ 156              		.loc 1 104 3 is_stmt 1 view .LVU21
+ 105:Core/Src/syscalls.c **** }
+ 157              		.loc 1 105 1 is_stmt 0 view .LVU22
+ 158 0014 0198     		ldr	r0, [sp, #4]
+ 159 0016 03B0     		add	sp, sp, #12
+ 160              	.LCFI4:
+ 161              		.cfi_def_cfa_offset 4
+ 162              		@ sp needed
+ 163 0018 5DF804FB 		ldr	pc, [sp], #4
+ 164              	.L11:
+ 165              		.align	2
+ 166              	.L10:
+ 167 001c 00000000 		.word	huart1
+ 168              		.cfi_endproc
+ 169              	.LFE96:
+ 171              		.section	.text._write,"ax",%progbits
+ 172              		.align	1
+ 173              		.weak	_write
+ 174              		.syntax unified
+ 175              		.thumb
+ 176              		.thumb_func
+ 178              	_write:
+ 179              	.LVL7:
+ 180              	.LFB95:
+  72:Core/Src/syscalls.c ****   (void)file;
+ 181              		.loc 1 72 1 is_stmt 1 view -0
+ 182              		.cfi_startproc
+ 183              		@ args = 0, pretend = 0, frame = 0
+ 184              		@ frame_needed = 0, uses_anonymous_args = 0
+  72:Core/Src/syscalls.c ****   (void)file;
+ 185              		.loc 1 72 1 is_stmt 0 view .LVU24
+ 186 0000 70B5     		push	{r4, r5, r6, lr}
+ 187              	.LCFI5:
+ 188              		.cfi_def_cfa_offset 16
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 6
+
+
+ 189              		.cfi_offset 4, -16
+ 190              		.cfi_offset 5, -12
+ 191              		.cfi_offset 6, -8
+ 192              		.cfi_offset 14, -4
+ 193 0002 0C46     		mov	r4, r1
+ 194 0004 1646     		mov	r6, r2
+  73:Core/Src/syscalls.c ****   int DataIdx;
+ 195              		.loc 1 73 3 is_stmt 1 view .LVU25
+  74:Core/Src/syscalls.c **** 
+ 196              		.loc 1 74 3 view .LVU26
+  76:Core/Src/syscalls.c ****   {
+ 197              		.loc 1 76 3 view .LVU27
+ 198              	.LVL8:
+  76:Core/Src/syscalls.c ****   {
+ 199              		.loc 1 76 16 is_stmt 0 view .LVU28
+ 200 0006 0025     		movs	r5, #0
+  76:Core/Src/syscalls.c ****   {
+ 201              		.loc 1 76 3 view .LVU29
+ 202 0008 04E0     		b	.L13
+ 203              	.LVL9:
+ 204              	.L14:
+  78:Core/Src/syscalls.c ****   }
+ 205              		.loc 1 78 5 is_stmt 1 discriminator 3 view .LVU30
+  78:Core/Src/syscalls.c ****   }
+ 206              		.loc 1 78 5 is_stmt 0 discriminator 3 view .LVU31
+ 207 000a 14F8010B 		ldrb	r0, [r4], #1	@ zero_extendqisi2
+ 208              	.LVL10:
+  78:Core/Src/syscalls.c ****   }
+ 209              		.loc 1 78 5 discriminator 3 view .LVU32
+ 210 000e FFF7FEFF 		bl	__io_putchar
+ 211              	.LVL11:
+  76:Core/Src/syscalls.c ****   {
+ 212              		.loc 1 76 43 is_stmt 1 discriminator 3 view .LVU33
+ 213 0012 0135     		adds	r5, r5, #1
+ 214              	.LVL12:
+ 215              	.L13:
+  76:Core/Src/syscalls.c ****   {
+ 216              		.loc 1 76 29 discriminator 1 view .LVU34
+ 217 0014 B542     		cmp	r5, r6
+ 218 0016 F8DB     		blt	.L14
+  80:Core/Src/syscalls.c **** }
+ 219              		.loc 1 80 3 view .LVU35
+  81:Core/Src/syscalls.c **** 
+ 220              		.loc 1 81 1 is_stmt 0 view .LVU36
+ 221 0018 3046     		mov	r0, r6
+ 222 001a 70BD     		pop	{r4, r5, r6, pc}
+  81:Core/Src/syscalls.c **** 
+ 223              		.loc 1 81 1 view .LVU37
+ 224              		.cfi_endproc
+ 225              	.LFE95:
+ 227              		.section	.text.__io_getchar,"ax",%progbits
+ 228              		.align	1
+ 229              		.weak	__io_getchar
+ 230              		.syntax unified
+ 231              		.thumb
+ 232              		.thumb_func
+ 234              	__io_getchar:
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 7
+
+
+ 235              	.LFB97:
+ 106:Core/Src/syscalls.c **** 
+ 107:Core/Src/syscalls.c **** /**
+ 108:Core/Src/syscalls.c ****  * 函数功能: 重定向 c库函数 getchar,scanf到 DEBUG_USARTx
+ 109:Core/Src/syscalls.c ****  * 输入参数: 无
+ 110:Core/Src/syscalls.c ****  * 返 回 值: 无
+ 111:Core/Src/syscalls.c ****  * 说    明：无
+ 112:Core/Src/syscalls.c ****  */
+ 113:Core/Src/syscalls.c **** GETCHAR_PROTOTYPE
+ 114:Core/Src/syscalls.c **** {
+ 236              		.loc 1 114 1 is_stmt 1 view -0
+ 237              		.cfi_startproc
+ 238              		@ args = 0, pretend = 0, frame = 8
+ 239              		@ frame_needed = 0, uses_anonymous_args = 0
+ 240 0000 00B5     		push	{lr}
+ 241              	.LCFI6:
+ 242              		.cfi_def_cfa_offset 4
+ 243              		.cfi_offset 14, -4
+ 244 0002 83B0     		sub	sp, sp, #12
+ 245              	.LCFI7:
+ 246              		.cfi_def_cfa_offset 16
+ 115:Core/Src/syscalls.c ****   uint8_t ch = 0;
+ 247              		.loc 1 115 3 view .LVU39
+ 248              		.loc 1 115 11 is_stmt 0 view .LVU40
+ 249 0004 0023     		movs	r3, #0
+ 250 0006 8DF80730 		strb	r3, [sp, #7]
+ 116:Core/Src/syscalls.c ****   HAL_UART_Receive(&huart1, &ch, 1, 0xFFFF);
+ 251              		.loc 1 116 3 is_stmt 1 view .LVU41
+ 252 000a 4FF6FF73 		movw	r3, #65535
+ 253 000e 0122     		movs	r2, #1
+ 254 0010 0DF10701 		add	r1, sp, #7
+ 255 0014 0348     		ldr	r0, .L18
+ 256 0016 FFF7FEFF 		bl	HAL_UART_Receive
+ 257              	.LVL13:
+ 117:Core/Src/syscalls.c **** 
+ 118:Core/Src/syscalls.c ****   return ch;
+ 258              		.loc 1 118 3 view .LVU42
+ 119:Core/Src/syscalls.c **** }
+ 259              		.loc 1 119 1 is_stmt 0 view .LVU43
+ 260 001a 9DF80700 		ldrb	r0, [sp, #7]	@ zero_extendqisi2
+ 261 001e 03B0     		add	sp, sp, #12
+ 262              	.LCFI8:
+ 263              		.cfi_def_cfa_offset 4
+ 264              		@ sp needed
+ 265 0020 5DF804FB 		ldr	pc, [sp], #4
+ 266              	.L19:
+ 267              		.align	2
+ 268              	.L18:
+ 269 0024 00000000 		.word	huart1
+ 270              		.cfi_endproc
+ 271              	.LFE97:
+ 273              		.section	.text._read,"ax",%progbits
+ 274              		.align	1
+ 275              		.weak	_read
+ 276              		.syntax unified
+ 277              		.thumb
+ 278              		.thumb_func
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 8
+
+
+ 280              	_read:
+ 281              	.LVL14:
+ 282              	.LFB94:
+  59:Core/Src/syscalls.c ****   (void)file;
+ 283              		.loc 1 59 1 is_stmt 1 view -0
+ 284              		.cfi_startproc
+ 285              		@ args = 0, pretend = 0, frame = 0
+ 286              		@ frame_needed = 0, uses_anonymous_args = 0
+  59:Core/Src/syscalls.c ****   (void)file;
+ 287              		.loc 1 59 1 is_stmt 0 view .LVU45
+ 288 0000 70B5     		push	{r4, r5, r6, lr}
+ 289              	.LCFI9:
+ 290              		.cfi_def_cfa_offset 16
+ 291              		.cfi_offset 4, -16
+ 292              		.cfi_offset 5, -12
+ 293              		.cfi_offset 6, -8
+ 294              		.cfi_offset 14, -4
+ 295 0002 0C46     		mov	r4, r1
+ 296 0004 1646     		mov	r6, r2
+  60:Core/Src/syscalls.c ****   int DataIdx;
+ 297              		.loc 1 60 3 is_stmt 1 view .LVU46
+  61:Core/Src/syscalls.c **** 
+ 298              		.loc 1 61 3 view .LVU47
+  63:Core/Src/syscalls.c ****   {
+ 299              		.loc 1 63 3 view .LVU48
+ 300              	.LVL15:
+  63:Core/Src/syscalls.c ****   {
+ 301              		.loc 1 63 16 is_stmt 0 view .LVU49
+ 302 0006 0025     		movs	r5, #0
+  63:Core/Src/syscalls.c ****   {
+ 303              		.loc 1 63 3 view .LVU50
+ 304 0008 06E0     		b	.L21
+ 305              	.LVL16:
+ 306              	.L22:
+  65:Core/Src/syscalls.c ****   }
+ 307              		.loc 1 65 5 is_stmt 1 discriminator 3 view .LVU51
+  65:Core/Src/syscalls.c ****   }
+ 308              		.loc 1 65 14 is_stmt 0 discriminator 3 view .LVU52
+ 309 000a FFF7FEFF 		bl	__io_getchar
+ 310              	.LVL17:
+  65:Core/Src/syscalls.c ****   }
+ 311              		.loc 1 65 9 discriminator 3 view .LVU53
+ 312 000e 2146     		mov	r1, r4
+ 313              	.LVL18:
+  65:Core/Src/syscalls.c ****   }
+ 314              		.loc 1 65 12 discriminator 3 view .LVU54
+ 315 0010 01F8010B 		strb	r0, [r1], #1
+ 316              	.LVL19:
+  63:Core/Src/syscalls.c ****   {
+ 317              		.loc 1 63 43 is_stmt 1 discriminator 3 view .LVU55
+ 318 0014 0135     		adds	r5, r5, #1
+ 319              	.LVL20:
+  65:Core/Src/syscalls.c ****   }
+ 320              		.loc 1 65 9 is_stmt 0 discriminator 3 view .LVU56
+ 321 0016 0C46     		mov	r4, r1
+ 322              	.LVL21:
+ 323              	.L21:
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 9
+
+
+  63:Core/Src/syscalls.c ****   {
+ 324              		.loc 1 63 29 is_stmt 1 discriminator 1 view .LVU57
+ 325 0018 B542     		cmp	r5, r6
+ 326 001a F6DB     		blt	.L22
+  68:Core/Src/syscalls.c **** }
+ 327              		.loc 1 68 3 view .LVU58
+  69:Core/Src/syscalls.c **** 
+ 328              		.loc 1 69 1 is_stmt 0 view .LVU59
+ 329 001c 3046     		mov	r0, r6
+ 330 001e 70BD     		pop	{r4, r5, r6, pc}
+  69:Core/Src/syscalls.c **** 
+ 331              		.loc 1 69 1 view .LVU60
+ 332              		.cfi_endproc
+ 333              	.LFE94:
+ 335              		.section	.text._sbrk,"ax",%progbits
+ 336              		.align	1
+ 337              		.global	_sbrk
+ 338              		.syntax unified
+ 339              		.thumb
+ 340              		.thumb_func
+ 342              	_sbrk:
+ 343              	.LVL22:
+ 344              	.LFB98:
+ 120:Core/Src/syscalls.c **** 
+ 121:Core/Src/syscalls.c **** /* 非GCC模式才允许编译使用，即使用 Keil、IAR 的工具链等，调用 fputc 和 fget
+ 122:Core/Src/syscalls.c **** #ifndef __GNUC__
+ 123:Core/Src/syscalls.c **** 
+ 124:Core/Src/syscalls.c **** /**
+ 125:Core/Src/syscalls.c ****  * @brief 重定向 C 标准库 printf 函数到串口 huart1
+ 126:Core/Src/syscalls.c ****  * 适用于 Keil、IAR 等IDE；不适用 GCC
+ 127:Core/Src/syscalls.c ****  * @usage printf("USART1_Target:\r\n");
+ 128:Core/Src/syscalls.c ****  */
+ 129:Core/Src/syscalls.c **** PUTCHAR_PROTOTYPE
+ 130:Core/Src/syscalls.c **** {
+ 131:Core/Src/syscalls.c ****   // 采用轮询方式发送1字节数据，超时时间为无限等待
+ 132:Core/Src/syscalls.c ****   HAL_UART_Transmit(&huart1, (uint8_t *)&ch, 1, HAL_MAX_DELAY); // huart1是串口的句柄
+ 133:Core/Src/syscalls.c ****   return ch;
+ 134:Core/Src/syscalls.c **** }
+ 135:Core/Src/syscalls.c **** 
+ 136:Core/Src/syscalls.c **** /**
+ 137:Core/Src/syscalls.c ****  * @brief fgets 重定向
+ 138:Core/Src/syscalls.c ****  * 重定向 C 标准库 scanf 函数到串口 huart1
+ 139:Core/Src/syscalls.c ****  * 注意以 空格 为结束
+ 140:Core/Src/syscalls.c ****  * @param f
+ 141:Core/Src/syscalls.c ****  * @return int
+ 142:Core/Src/syscalls.c ****  *
+ 143:Core/Src/syscalls.c ****  * @usage scanf("%c", &RecData);
+ 144:Core/Src/syscalls.c ****  */
+ 145:Core/Src/syscalls.c **** GETCHAR_PROTOTYPE
+ 146:Core/Src/syscalls.c **** {
+ 147:Core/Src/syscalls.c ****   uint8_t ch;
+ 148:Core/Src/syscalls.c ****   HAL_UART_Receive(&huart1, (uint8_t *)&ch, 1, HAL_MAX_DELAY); // huart1是串口的句柄
+ 149:Core/Src/syscalls.c ****   return ch;
+ 150:Core/Src/syscalls.c **** }
+ 151:Core/Src/syscalls.c **** 
+ 152:Core/Src/syscalls.c **** #endif /* __GNUC__ */
+ 153:Core/Src/syscalls.c **** 
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 10
+
+
+ 154:Core/Src/syscalls.c **** caddr_t _sbrk(int incr)
+ 155:Core/Src/syscalls.c **** {
+ 345              		.loc 1 155 1 is_stmt 1 view -0
+ 346              		.cfi_startproc
+ 347              		@ args = 0, pretend = 0, frame = 0
+ 348              		@ frame_needed = 0, uses_anonymous_args = 0
+ 349              		.loc 1 155 1 is_stmt 0 view .LVU62
+ 350 0000 08B5     		push	{r3, lr}
+ 351              	.LCFI10:
+ 352              		.cfi_def_cfa_offset 8
+ 353              		.cfi_offset 3, -8
+ 354              		.cfi_offset 14, -4
+ 355 0002 0346     		mov	r3, r0
+ 156:Core/Src/syscalls.c ****   extern char end asm("end");
+ 356              		.loc 1 156 3 is_stmt 1 view .LVU63
+ 157:Core/Src/syscalls.c ****   static char *heap_end;
+ 357              		.loc 1 157 3 view .LVU64
+ 158:Core/Src/syscalls.c ****   char *prev_heap_end;
+ 358              		.loc 1 158 3 view .LVU65
+ 159:Core/Src/syscalls.c **** 
+ 160:Core/Src/syscalls.c ****   if (heap_end == 0)
+ 359              		.loc 1 160 3 view .LVU66
+ 360              		.loc 1 160 16 is_stmt 0 view .LVU67
+ 361 0004 0B4A     		ldr	r2, .L31
+ 362 0006 1268     		ldr	r2, [r2]
+ 363              		.loc 1 160 6 view .LVU68
+ 364 0008 42B1     		cbz	r2, .L29
+ 365              	.L25:
+ 161:Core/Src/syscalls.c ****     heap_end = &end;
+ 162:Core/Src/syscalls.c **** 
+ 163:Core/Src/syscalls.c ****   prev_heap_end = heap_end;
+ 366              		.loc 1 163 3 is_stmt 1 view .LVU69
+ 367              		.loc 1 163 17 is_stmt 0 view .LVU70
+ 368 000a 0A4A     		ldr	r2, .L31
+ 369 000c 1068     		ldr	r0, [r2]
+ 370              	.LVL23:
+ 164:Core/Src/syscalls.c ****   if (heap_end + incr > stack_ptr)
+ 371              		.loc 1 164 3 is_stmt 1 view .LVU71
+ 372              		.loc 1 164 16 is_stmt 0 view .LVU72
+ 373 000e 0344     		add	r3, r3, r0
+ 374              	.LVL24:
+ 375              		.loc 1 164 6 view .LVU73
+ 376 0010 6A46     		mov	r2, sp
+ 377 0012 9342     		cmp	r3, r2
+ 378 0014 06D8     		bhi	.L30
+ 165:Core/Src/syscalls.c ****   {
+ 166:Core/Src/syscalls.c ****     //		write(1, "Heap and stack collision\n", 25);
+ 167:Core/Src/syscalls.c ****     //		abort();
+ 168:Core/Src/syscalls.c ****     errno = ENOMEM;
+ 169:Core/Src/syscalls.c ****     return (caddr_t)-1;
+ 170:Core/Src/syscalls.c ****   }
+ 171:Core/Src/syscalls.c **** 
+ 172:Core/Src/syscalls.c ****   heap_end += incr;
+ 379              		.loc 1 172 3 is_stmt 1 view .LVU74
+ 380              		.loc 1 172 12 is_stmt 0 view .LVU75
+ 381 0016 074A     		ldr	r2, .L31
+ 382 0018 1360     		str	r3, [r2]
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 11
+
+
+ 173:Core/Src/syscalls.c **** 
+ 174:Core/Src/syscalls.c ****   return (caddr_t)prev_heap_end;
+ 383              		.loc 1 174 3 is_stmt 1 view .LVU76
+ 384              	.LVL25:
+ 385              	.L24:
+ 175:Core/Src/syscalls.c **** }
+ 386              		.loc 1 175 1 is_stmt 0 view .LVU77
+ 387 001a 08BD     		pop	{r3, pc}
+ 388              	.LVL26:
+ 389              	.L29:
+ 161:Core/Src/syscalls.c **** 
+ 390              		.loc 1 161 5 is_stmt 1 view .LVU78
+ 161:Core/Src/syscalls.c **** 
+ 391              		.loc 1 161 14 is_stmt 0 view .LVU79
+ 392 001c 054A     		ldr	r2, .L31
+ 393 001e 0649     		ldr	r1, .L31+4
+ 394 0020 1160     		str	r1, [r2]
+ 395 0022 F2E7     		b	.L25
+ 396              	.LVL27:
+ 397              	.L30:
+ 168:Core/Src/syscalls.c ****     return (caddr_t)-1;
+ 398              		.loc 1 168 5 is_stmt 1 view .LVU80
+ 399 0024 FFF7FEFF 		bl	__errno
+ 400              	.LVL28:
+ 168:Core/Src/syscalls.c ****     return (caddr_t)-1;
+ 401              		.loc 1 168 11 is_stmt 0 view .LVU81
+ 402 0028 0C23     		movs	r3, #12
+ 403 002a 0360     		str	r3, [r0]
+ 169:Core/Src/syscalls.c ****   }
+ 404              		.loc 1 169 5 is_stmt 1 view .LVU82
+ 169:Core/Src/syscalls.c ****   }
+ 405              		.loc 1 169 12 is_stmt 0 view .LVU83
+ 406 002c 4FF0FF30 		mov	r0, #-1
+ 407 0030 F3E7     		b	.L24
+ 408              	.L32:
+ 409 0032 00BF     		.align	2
+ 410              	.L31:
+ 411 0034 00000000 		.word	heap_end.0
+ 412 0038 00000000 		.word	end
+ 413              		.cfi_endproc
+ 414              	.LFE98:
+ 416              		.section	.text._close,"ax",%progbits
+ 417              		.align	1
+ 418              		.global	_close
+ 419              		.syntax unified
+ 420              		.thumb
+ 421              		.thumb_func
+ 423              	_close:
+ 424              	.LVL29:
+ 425              	.LFB99:
+ 176:Core/Src/syscalls.c **** 
+ 177:Core/Src/syscalls.c **** int _close(int file)
+ 178:Core/Src/syscalls.c **** {
+ 426              		.loc 1 178 1 is_stmt 1 view -0
+ 427              		.cfi_startproc
+ 428              		@ args = 0, pretend = 0, frame = 0
+ 429              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 12
+
+
+ 430              		@ link register save eliminated.
+ 179:Core/Src/syscalls.c ****   return -1;
+ 431              		.loc 1 179 3 view .LVU85
+ 180:Core/Src/syscalls.c **** }
+ 432              		.loc 1 180 1 is_stmt 0 view .LVU86
+ 433 0000 4FF0FF30 		mov	r0, #-1
+ 434              	.LVL30:
+ 435              		.loc 1 180 1 view .LVU87
+ 436 0004 7047     		bx	lr
+ 437              		.cfi_endproc
+ 438              	.LFE99:
+ 440              		.section	.text._fstat,"ax",%progbits
+ 441              		.align	1
+ 442              		.global	_fstat
+ 443              		.syntax unified
+ 444              		.thumb
+ 445              		.thumb_func
+ 447              	_fstat:
+ 448              	.LVL31:
+ 449              	.LFB100:
+ 181:Core/Src/syscalls.c **** 
+ 182:Core/Src/syscalls.c **** int _fstat(int file, struct stat *st)
+ 183:Core/Src/syscalls.c **** {
+ 450              		.loc 1 183 1 is_stmt 1 view -0
+ 451              		.cfi_startproc
+ 452              		@ args = 0, pretend = 0, frame = 0
+ 453              		@ frame_needed = 0, uses_anonymous_args = 0
+ 454              		@ link register save eliminated.
+ 184:Core/Src/syscalls.c ****   st->st_mode = S_IFCHR;
+ 455              		.loc 1 184 3 view .LVU89
+ 456              		.loc 1 184 15 is_stmt 0 view .LVU90
+ 457 0000 4FF40053 		mov	r3, #8192
+ 458 0004 4B60     		str	r3, [r1, #4]
+ 185:Core/Src/syscalls.c ****   return 0;
+ 459              		.loc 1 185 3 is_stmt 1 view .LVU91
+ 186:Core/Src/syscalls.c **** }
+ 460              		.loc 1 186 1 is_stmt 0 view .LVU92
+ 461 0006 0020     		movs	r0, #0
+ 462              	.LVL32:
+ 463              		.loc 1 186 1 view .LVU93
+ 464 0008 7047     		bx	lr
+ 465              		.cfi_endproc
+ 466              	.LFE100:
+ 468              		.section	.text._isatty,"ax",%progbits
+ 469              		.align	1
+ 470              		.global	_isatty
+ 471              		.syntax unified
+ 472              		.thumb
+ 473              		.thumb_func
+ 475              	_isatty:
+ 476              	.LVL33:
+ 477              	.LFB101:
+ 187:Core/Src/syscalls.c **** 
+ 188:Core/Src/syscalls.c **** int _isatty(int file)
+ 189:Core/Src/syscalls.c **** {
+ 478              		.loc 1 189 1 is_stmt 1 view -0
+ 479              		.cfi_startproc
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 13
+
+
+ 480              		@ args = 0, pretend = 0, frame = 0
+ 481              		@ frame_needed = 0, uses_anonymous_args = 0
+ 482              		@ link register save eliminated.
+ 190:Core/Src/syscalls.c ****   return 1;
+ 483              		.loc 1 190 3 view .LVU95
+ 191:Core/Src/syscalls.c **** }
+ 484              		.loc 1 191 1 is_stmt 0 view .LVU96
+ 485 0000 0120     		movs	r0, #1
+ 486              	.LVL34:
+ 487              		.loc 1 191 1 view .LVU97
+ 488 0002 7047     		bx	lr
+ 489              		.cfi_endproc
+ 490              	.LFE101:
+ 492              		.section	.text._lseek,"ax",%progbits
+ 493              		.align	1
+ 494              		.global	_lseek
+ 495              		.syntax unified
+ 496              		.thumb
+ 497              		.thumb_func
+ 499              	_lseek:
+ 500              	.LVL35:
+ 501              	.LFB102:
+ 192:Core/Src/syscalls.c **** 
+ 193:Core/Src/syscalls.c **** int _lseek(int file, int ptr, int dir)
+ 194:Core/Src/syscalls.c **** {
+ 502              		.loc 1 194 1 is_stmt 1 view -0
+ 503              		.cfi_startproc
+ 504              		@ args = 0, pretend = 0, frame = 0
+ 505              		@ frame_needed = 0, uses_anonymous_args = 0
+ 506              		@ link register save eliminated.
+ 195:Core/Src/syscalls.c ****   return 0;
+ 507              		.loc 1 195 3 view .LVU99
+ 196:Core/Src/syscalls.c **** }
+ 508              		.loc 1 196 1 is_stmt 0 view .LVU100
+ 509 0000 0020     		movs	r0, #0
+ 510              	.LVL36:
+ 511              		.loc 1 196 1 view .LVU101
+ 512 0002 7047     		bx	lr
+ 513              		.cfi_endproc
+ 514              	.LFE102:
+ 516              		.section	.text._open,"ax",%progbits
+ 517              		.align	1
+ 518              		.global	_open
+ 519              		.syntax unified
+ 520              		.thumb
+ 521              		.thumb_func
+ 523              	_open:
+ 524              	.LVL37:
+ 525              	.LFB103:
+ 197:Core/Src/syscalls.c **** 
+ 198:Core/Src/syscalls.c **** int _open(char *path, int flags, ...)
+ 199:Core/Src/syscalls.c **** {
+ 526              		.loc 1 199 1 is_stmt 1 view -0
+ 527              		.cfi_startproc
+ 528              		@ args = 4, pretend = 12, frame = 0
+ 529              		@ frame_needed = 0, uses_anonymous_args = 1
+ 530              		@ link register save eliminated.
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 14
+
+
+ 531              		.loc 1 199 1 is_stmt 0 view .LVU103
+ 532 0000 0EB4     		push	{r1, r2, r3}
+ 533              	.LCFI11:
+ 534              		.cfi_def_cfa_offset 12
+ 535              		.cfi_offset 1, -12
+ 536              		.cfi_offset 2, -8
+ 537              		.cfi_offset 3, -4
+ 200:Core/Src/syscalls.c ****   /* Pretend like we always fail */
+ 201:Core/Src/syscalls.c ****   return -1;
+ 538              		.loc 1 201 3 is_stmt 1 view .LVU104
+ 202:Core/Src/syscalls.c **** }
+ 539              		.loc 1 202 1 is_stmt 0 view .LVU105
+ 540 0002 4FF0FF30 		mov	r0, #-1
+ 541              	.LVL38:
+ 542              		.loc 1 202 1 view .LVU106
+ 543 0006 03B0     		add	sp, sp, #12
+ 544              	.LCFI12:
+ 545              		.cfi_restore 3
+ 546              		.cfi_restore 2
+ 547              		.cfi_restore 1
+ 548              		.cfi_def_cfa_offset 0
+ 549 0008 7047     		bx	lr
+ 550              		.cfi_endproc
+ 551              	.LFE103:
+ 553              		.section	.text._wait,"ax",%progbits
+ 554              		.align	1
+ 555              		.global	_wait
+ 556              		.syntax unified
+ 557              		.thumb
+ 558              		.thumb_func
+ 560              	_wait:
+ 561              	.LVL39:
+ 562              	.LFB104:
+ 203:Core/Src/syscalls.c **** 
+ 204:Core/Src/syscalls.c **** int _wait(int *status)
+ 205:Core/Src/syscalls.c **** {
+ 563              		.loc 1 205 1 is_stmt 1 view -0
+ 564              		.cfi_startproc
+ 565              		@ args = 0, pretend = 0, frame = 0
+ 566              		@ frame_needed = 0, uses_anonymous_args = 0
+ 567              		.loc 1 205 1 is_stmt 0 view .LVU108
+ 568 0000 08B5     		push	{r3, lr}
+ 569              	.LCFI13:
+ 570              		.cfi_def_cfa_offset 8
+ 571              		.cfi_offset 3, -8
+ 572              		.cfi_offset 14, -4
+ 206:Core/Src/syscalls.c ****   errno = ECHILD;
+ 573              		.loc 1 206 3 is_stmt 1 view .LVU109
+ 574 0002 FFF7FEFF 		bl	__errno
+ 575              	.LVL40:
+ 576              		.loc 1 206 9 is_stmt 0 view .LVU110
+ 577 0006 0A23     		movs	r3, #10
+ 578 0008 0360     		str	r3, [r0]
+ 207:Core/Src/syscalls.c ****   return -1;
+ 579              		.loc 1 207 3 is_stmt 1 view .LVU111
+ 208:Core/Src/syscalls.c **** }
+ 580              		.loc 1 208 1 is_stmt 0 view .LVU112
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 15
+
+
+ 581 000a 4FF0FF30 		mov	r0, #-1
+ 582 000e 08BD     		pop	{r3, pc}
+ 583              		.cfi_endproc
+ 584              	.LFE104:
+ 586              		.section	.text._unlink,"ax",%progbits
+ 587              		.align	1
+ 588              		.global	_unlink
+ 589              		.syntax unified
+ 590              		.thumb
+ 591              		.thumb_func
+ 593              	_unlink:
+ 594              	.LVL41:
+ 595              	.LFB105:
+ 209:Core/Src/syscalls.c **** 
+ 210:Core/Src/syscalls.c **** int _unlink(char *name)
+ 211:Core/Src/syscalls.c **** {
+ 596              		.loc 1 211 1 is_stmt 1 view -0
+ 597              		.cfi_startproc
+ 598              		@ args = 0, pretend = 0, frame = 0
+ 599              		@ frame_needed = 0, uses_anonymous_args = 0
+ 600              		.loc 1 211 1 is_stmt 0 view .LVU114
+ 601 0000 08B5     		push	{r3, lr}
+ 602              	.LCFI14:
+ 603              		.cfi_def_cfa_offset 8
+ 604              		.cfi_offset 3, -8
+ 605              		.cfi_offset 14, -4
+ 212:Core/Src/syscalls.c ****   errno = ENOENT;
+ 606              		.loc 1 212 3 is_stmt 1 view .LVU115
+ 607 0002 FFF7FEFF 		bl	__errno
+ 608              	.LVL42:
+ 609              		.loc 1 212 9 is_stmt 0 view .LVU116
+ 610 0006 0223     		movs	r3, #2
+ 611 0008 0360     		str	r3, [r0]
+ 213:Core/Src/syscalls.c ****   return -1;
+ 612              		.loc 1 213 3 is_stmt 1 view .LVU117
+ 214:Core/Src/syscalls.c **** }
+ 613              		.loc 1 214 1 is_stmt 0 view .LVU118
+ 614 000a 4FF0FF30 		mov	r0, #-1
+ 615 000e 08BD     		pop	{r3, pc}
+ 616              		.cfi_endproc
+ 617              	.LFE105:
+ 619              		.section	.text._times,"ax",%progbits
+ 620              		.align	1
+ 621              		.global	_times
+ 622              		.syntax unified
+ 623              		.thumb
+ 624              		.thumb_func
+ 626              	_times:
+ 627              	.LVL43:
+ 628              	.LFB106:
+ 215:Core/Src/syscalls.c **** 
+ 216:Core/Src/syscalls.c **** int _times(struct tms *buf)
+ 217:Core/Src/syscalls.c **** {
+ 629              		.loc 1 217 1 is_stmt 1 view -0
+ 630              		.cfi_startproc
+ 631              		@ args = 0, pretend = 0, frame = 0
+ 632              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 16
+
+
+ 633              		@ link register save eliminated.
+ 218:Core/Src/syscalls.c ****   return -1;
+ 634              		.loc 1 218 3 view .LVU120
+ 219:Core/Src/syscalls.c **** }
+ 635              		.loc 1 219 1 is_stmt 0 view .LVU121
+ 636 0000 4FF0FF30 		mov	r0, #-1
+ 637              	.LVL44:
+ 638              		.loc 1 219 1 view .LVU122
+ 639 0004 7047     		bx	lr
+ 640              		.cfi_endproc
+ 641              	.LFE106:
+ 643              		.section	.text._stat,"ax",%progbits
+ 644              		.align	1
+ 645              		.global	_stat
+ 646              		.syntax unified
+ 647              		.thumb
+ 648              		.thumb_func
+ 650              	_stat:
+ 651              	.LVL45:
+ 652              	.LFB107:
+ 220:Core/Src/syscalls.c **** 
+ 221:Core/Src/syscalls.c **** int _stat(char *file, struct stat *st)
+ 222:Core/Src/syscalls.c **** {
+ 653              		.loc 1 222 1 is_stmt 1 view -0
+ 654              		.cfi_startproc
+ 655              		@ args = 0, pretend = 0, frame = 0
+ 656              		@ frame_needed = 0, uses_anonymous_args = 0
+ 657              		@ link register save eliminated.
+ 223:Core/Src/syscalls.c ****   st->st_mode = S_IFCHR;
+ 658              		.loc 1 223 3 view .LVU124
+ 659              		.loc 1 223 15 is_stmt 0 view .LVU125
+ 660 0000 4FF40053 		mov	r3, #8192
+ 661 0004 4B60     		str	r3, [r1, #4]
+ 224:Core/Src/syscalls.c ****   return 0;
+ 662              		.loc 1 224 3 is_stmt 1 view .LVU126
+ 225:Core/Src/syscalls.c **** }
+ 663              		.loc 1 225 1 is_stmt 0 view .LVU127
+ 664 0006 0020     		movs	r0, #0
+ 665              	.LVL46:
+ 666              		.loc 1 225 1 view .LVU128
+ 667 0008 7047     		bx	lr
+ 668              		.cfi_endproc
+ 669              	.LFE107:
+ 671              		.section	.text._link,"ax",%progbits
+ 672              		.align	1
+ 673              		.global	_link
+ 674              		.syntax unified
+ 675              		.thumb
+ 676              		.thumb_func
+ 678              	_link:
+ 679              	.LVL47:
+ 680              	.LFB108:
+ 226:Core/Src/syscalls.c **** 
+ 227:Core/Src/syscalls.c **** int _link(char *old, char *new)
+ 228:Core/Src/syscalls.c **** {
+ 681              		.loc 1 228 1 is_stmt 1 view -0
+ 682              		.cfi_startproc
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 17
+
+
+ 683              		@ args = 0, pretend = 0, frame = 0
+ 684              		@ frame_needed = 0, uses_anonymous_args = 0
+ 685              		.loc 1 228 1 is_stmt 0 view .LVU130
+ 686 0000 08B5     		push	{r3, lr}
+ 687              	.LCFI15:
+ 688              		.cfi_def_cfa_offset 8
+ 689              		.cfi_offset 3, -8
+ 690              		.cfi_offset 14, -4
+ 229:Core/Src/syscalls.c ****   errno = EMLINK;
+ 691              		.loc 1 229 3 is_stmt 1 view .LVU131
+ 692 0002 FFF7FEFF 		bl	__errno
+ 693              	.LVL48:
+ 694              		.loc 1 229 9 is_stmt 0 view .LVU132
+ 695 0006 1F23     		movs	r3, #31
+ 696 0008 0360     		str	r3, [r0]
+ 230:Core/Src/syscalls.c ****   return -1;
+ 697              		.loc 1 230 3 is_stmt 1 view .LVU133
+ 231:Core/Src/syscalls.c **** }
+ 698              		.loc 1 231 1 is_stmt 0 view .LVU134
+ 699 000a 4FF0FF30 		mov	r0, #-1
+ 700 000e 08BD     		pop	{r3, pc}
+ 701              		.cfi_endproc
+ 702              	.LFE108:
+ 704              		.section	.text._fork,"ax",%progbits
+ 705              		.align	1
+ 706              		.global	_fork
+ 707              		.syntax unified
+ 708              		.thumb
+ 709              		.thumb_func
+ 711              	_fork:
+ 712              	.LFB109:
+ 232:Core/Src/syscalls.c **** 
+ 233:Core/Src/syscalls.c **** int _fork(void)
+ 234:Core/Src/syscalls.c **** {
+ 713              		.loc 1 234 1 is_stmt 1 view -0
+ 714              		.cfi_startproc
+ 715              		@ args = 0, pretend = 0, frame = 0
+ 716              		@ frame_needed = 0, uses_anonymous_args = 0
+ 717 0000 08B5     		push	{r3, lr}
+ 718              	.LCFI16:
+ 719              		.cfi_def_cfa_offset 8
+ 720              		.cfi_offset 3, -8
+ 721              		.cfi_offset 14, -4
+ 235:Core/Src/syscalls.c ****   errno = EAGAIN;
+ 722              		.loc 1 235 3 view .LVU136
+ 723 0002 FFF7FEFF 		bl	__errno
+ 724              	.LVL49:
+ 725              		.loc 1 235 9 is_stmt 0 view .LVU137
+ 726 0006 0B23     		movs	r3, #11
+ 727 0008 0360     		str	r3, [r0]
+ 236:Core/Src/syscalls.c ****   return -1;
+ 728              		.loc 1 236 3 is_stmt 1 view .LVU138
+ 237:Core/Src/syscalls.c **** }
+ 729              		.loc 1 237 1 is_stmt 0 view .LVU139
+ 730 000a 4FF0FF30 		mov	r0, #-1
+ 731 000e 08BD     		pop	{r3, pc}
+ 732              		.cfi_endproc
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 18
+
+
+ 733              	.LFE109:
+ 735              		.section	.text._execve,"ax",%progbits
+ 736              		.align	1
+ 737              		.global	_execve
+ 738              		.syntax unified
+ 739              		.thumb
+ 740              		.thumb_func
+ 742              	_execve:
+ 743              	.LVL50:
+ 744              	.LFB110:
+ 238:Core/Src/syscalls.c **** 
+ 239:Core/Src/syscalls.c **** int _execve(char *name, char **argv, char **env)
+ 240:Core/Src/syscalls.c **** {
+ 745              		.loc 1 240 1 is_stmt 1 view -0
+ 746              		.cfi_startproc
+ 747              		@ args = 0, pretend = 0, frame = 0
+ 748              		@ frame_needed = 0, uses_anonymous_args = 0
+ 749              		.loc 1 240 1 is_stmt 0 view .LVU141
+ 750 0000 08B5     		push	{r3, lr}
+ 751              	.LCFI17:
+ 752              		.cfi_def_cfa_offset 8
+ 753              		.cfi_offset 3, -8
+ 754              		.cfi_offset 14, -4
+ 241:Core/Src/syscalls.c ****   errno = ENOMEM;
+ 755              		.loc 1 241 3 is_stmt 1 view .LVU142
+ 756 0002 FFF7FEFF 		bl	__errno
+ 757              	.LVL51:
+ 758              		.loc 1 241 9 is_stmt 0 view .LVU143
+ 759 0006 0C23     		movs	r3, #12
+ 760 0008 0360     		str	r3, [r0]
+ 242:Core/Src/syscalls.c ****   return -1;
+ 761              		.loc 1 242 3 is_stmt 1 view .LVU144
+ 243:Core/Src/syscalls.c **** }
+ 762              		.loc 1 243 1 is_stmt 0 view .LVU145
+ 763 000a 4FF0FF30 		mov	r0, #-1
+ 764 000e 08BD     		pop	{r3, pc}
+ 765              		.cfi_endproc
+ 766              	.LFE110:
+ 768              		.section	.bss.heap_end.0,"aw",%nobits
+ 769              		.align	2
+ 772              	heap_end.0:
+ 773 0000 00000000 		.space	4
+ 774              		.global	environ
+ 775              		.section	.data.environ,"aw"
+ 776              		.align	2
+ 779              	environ:
+ 780 0000 00000000 		.word	__env
+ 781              		.global	__env
+ 782              		.section	.bss.__env,"aw",%nobits
+ 783              		.align	2
+ 786              	__env:
+ 787 0000 00000000 		.space	4
+ 788              		.text
+ 789              	.Letext0:
+ 790              		.file 2 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 791              		.file 3 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 792              		.file 4 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 19
+
+
+ 793              		.file 5 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 794              		.file 6 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 795              		.file 7 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 796              		.file 8 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 797              		.file 9 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 798              		.file 10 "Drivers/CMSIS/Device/ST/STM32F1xx/Include/stm32f103xb.h"
+ 799              		.file 11 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_def.h"
+ 800              		.file 12 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_dma.h"
+ 801              		.file 13 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h"
+ 802              		.file 14 "Core/Inc/usart.h"
+ 803              		.file 15 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-ea
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 20
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 syscalls.c
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:19     .text.initialise_monitor_handles:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:25     .text.initialise_monitor_handles:00000000 initialise_monitor_handles
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:38     .text._getpid:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:44     .text._getpid:00000000 _getpid
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:59     .text._kill:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:65     .text._kill:00000000 _kill
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:92     .text._exit:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:98     .text._exit:00000000 _exit
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:125    .text.__io_putchar:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:131    .text.__io_putchar:00000000 __io_putchar
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:167    .text.__io_putchar:0000001c $d
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:172    .text._write:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:178    .text._write:00000000 _write
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:228    .text.__io_getchar:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:234    .text.__io_getchar:00000000 __io_getchar
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:269    .text.__io_getchar:00000024 $d
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:274    .text._read:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:280    .text._read:00000000 _read
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:336    .text._sbrk:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:342    .text._sbrk:00000000 _sbrk
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:411    .text._sbrk:00000034 $d
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:772    .bss.heap_end.0:00000000 heap_end.0
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:417    .text._close:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:423    .text._close:00000000 _close
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:441    .text._fstat:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:447    .text._fstat:00000000 _fstat
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:469    .text._isatty:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:475    .text._isatty:00000000 _isatty
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:493    .text._lseek:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:499    .text._lseek:00000000 _lseek
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:517    .text._open:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:523    .text._open:00000000 _open
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:554    .text._wait:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:560    .text._wait:00000000 _wait
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:587    .text._unlink:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:593    .text._unlink:00000000 _unlink
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:620    .text._times:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:626    .text._times:00000000 _times
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:644    .text._stat:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:650    .text._stat:00000000 _stat
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:672    .text._link:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:678    .text._link:00000000 _link
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:705    .text._fork:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:711    .text._fork:00000000 _fork
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:736    .text._execve:00000000 $t
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:742    .text._execve:00000000 _execve
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:769    .bss.heap_end.0:00000000 $d
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:779    .data.environ:00000000 environ
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:776    .data.environ:00000000 $d
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:786    .bss.__env:00000000 __env
+C:\Users\user\AppData\Local\Temp\cccEuVw6.s:783    .bss.__env:00000000 $d
+
+UNDEFINED SYMBOLS
+__errno
+HAL_UART_Transmit
+ARM GAS  C:\Users\user\AppData\Local\Temp\cccEuVw6.s 			page 21
+
+
+huart1
+HAL_UART_Receive
+end

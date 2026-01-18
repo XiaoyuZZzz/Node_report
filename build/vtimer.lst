@@ -1,0 +1,223 @@
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.arch armv7-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"vtimer.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Node_report/tool/vtimer.c"
+  18              		.section	.text.vtimer_set,"ax",%progbits
+  19              		.align	1
+  20              		.global	vtimer_set
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	vtimer_set:
+  26              	.LVL0:
+  27              	.LFB65:
+   1:Node_report/tool/vtimer.c **** #include "vtimer.h"
+   2:Node_report/tool/vtimer.c **** 
+   3:Node_report/tool/vtimer.c **** #define TIME_MAX 0xFFFFFFFFul
+   4:Node_report/tool/vtimer.c **** 
+   5:Node_report/tool/vtimer.c **** /**
+   6:Node_report/tool/vtimer.c ****  * @brief:  设置定时器
+   7:Node_report/tool/vtimer.c ****  */
+   8:Node_report/tool/vtimer.c **** void vtimer_set(struct vtimer *p_timer, unsigned int timeout)
+   9:Node_report/tool/vtimer.c **** {
+  28              		.loc 1 9 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		.loc 1 9 1 is_stmt 0 view .LVU1
+  33 0000 38B5     		push	{r3, r4, r5, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 16
+  36              		.cfi_offset 3, -16
+  37              		.cfi_offset 4, -12
+  38              		.cfi_offset 5, -8
+  39              		.cfi_offset 14, -4
+  40 0002 0446     		mov	r4, r0
+  41 0004 0D46     		mov	r5, r1
+  10:Node_report/tool/vtimer.c ****     p_timer->time_start = HAL_GetTick();
+  42              		.loc 1 10 5 is_stmt 1 view .LVU2
+  43              		.loc 1 10 27 is_stmt 0 view .LVU3
+  44 0006 FFF7FEFF 		bl	HAL_GetTick
+  45              	.LVL1:
+  46              		.loc 1 10 25 view .LVU4
+  47 000a 2060     		str	r0, [r4]
+  11:Node_report/tool/vtimer.c ****     p_timer->time_out = timeout;
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s 			page 2
+
+
+  48              		.loc 1 11 5 is_stmt 1 view .LVU5
+  49              		.loc 1 11 23 is_stmt 0 view .LVU6
+  50 000c 6560     		str	r5, [r4, #4]
+  12:Node_report/tool/vtimer.c **** }
+  51              		.loc 1 12 1 view .LVU7
+  52 000e 38BD     		pop	{r3, r4, r5, pc}
+  53              		.loc 1 12 1 view .LVU8
+  54              		.cfi_endproc
+  55              	.LFE65:
+  57              		.section	.text.vtimer_expire,"ax",%progbits
+  58              		.align	1
+  59              		.global	vtimer_expire
+  60              		.syntax unified
+  61              		.thumb
+  62              		.thumb_func
+  64              	vtimer_expire:
+  65              	.LVL2:
+  66              	.LFB66:
+  13:Node_report/tool/vtimer.c **** 
+  14:Node_report/tool/vtimer.c **** /**
+  15:Node_report/tool/vtimer.c ****  * @breif:  定时器是否到期
+  16:Node_report/tool/vtimer.c ****  */
+  17:Node_report/tool/vtimer.c **** uint8_t vtimer_expire(struct vtimer *p_timer)
+  18:Node_report/tool/vtimer.c **** {
+  67              		.loc 1 18 1 is_stmt 1 view -0
+  68              		.cfi_startproc
+  69              		@ args = 0, pretend = 0, frame = 0
+  70              		@ frame_needed = 0, uses_anonymous_args = 0
+  71              		.loc 1 18 1 is_stmt 0 view .LVU10
+  72 0000 10B5     		push	{r4, lr}
+  73              	.LCFI1:
+  74              		.cfi_def_cfa_offset 8
+  75              		.cfi_offset 4, -8
+  76              		.cfi_offset 14, -4
+  77 0002 0446     		mov	r4, r0
+  19:Node_report/tool/vtimer.c ****     if (HAL_GetTick() < p_timer->time_start)
+  78              		.loc 1 19 5 is_stmt 1 view .LVU11
+  79              		.loc 1 19 9 is_stmt 0 view .LVU12
+  80 0004 FFF7FEFF 		bl	HAL_GetTick
+  81              	.LVL3:
+  82              		.loc 1 19 32 view .LVU13
+  83 0008 2368     		ldr	r3, [r4]
+  84              		.loc 1 19 8 view .LVU14
+  85 000a 9842     		cmp	r0, r3
+  86 000c 0AD2     		bcs	.L4
+  20:Node_report/tool/vtimer.c ****     {
+  21:Node_report/tool/vtimer.c ****         return (HAL_GetTick() + (TIME_MAX - p_timer->time_start) >= p_timer->time_out);
+  87              		.loc 1 21 9 is_stmt 1 view .LVU15
+  88              		.loc 1 21 17 is_stmt 0 view .LVU16
+  89 000e FFF7FEFF 		bl	HAL_GetTick
+  90              	.LVL4:
+  91              		.loc 1 21 52 view .LVU17
+  92 0012 2368     		ldr	r3, [r4]
+  93              		.loc 1 21 31 view .LVU18
+  94 0014 C31A     		subs	r3, r0, r3
+  95 0016 013B     		subs	r3, r3, #1
+  96              		.loc 1 21 76 view .LVU19
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s 			page 3
+
+
+  97 0018 6068     		ldr	r0, [r4, #4]
+  98              		.loc 1 21 66 view .LVU20
+  99 001a 8342     		cmp	r3, r0
+ 100 001c 34BF     		ite	cc
+ 101 001e 0020     		movcc	r0, #0
+ 102 0020 0120     		movcs	r0, #1
+ 103              	.L5:
+  22:Node_report/tool/vtimer.c ****     }
+  23:Node_report/tool/vtimer.c ****     else
+  24:Node_report/tool/vtimer.c ****     {
+  25:Node_report/tool/vtimer.c ****         return (HAL_GetTick() - p_timer->time_start) >= p_timer->time_out;
+  26:Node_report/tool/vtimer.c ****     }
+  27:Node_report/tool/vtimer.c **** }
+ 104              		.loc 1 27 1 view .LVU21
+ 105 0022 10BD     		pop	{r4, pc}
+ 106              	.LVL5:
+ 107              	.L4:
+  25:Node_report/tool/vtimer.c ****     }
+ 108              		.loc 1 25 9 is_stmt 1 view .LVU22
+  25:Node_report/tool/vtimer.c ****     }
+ 109              		.loc 1 25 17 is_stmt 0 view .LVU23
+ 110 0024 FFF7FEFF 		bl	HAL_GetTick
+ 111              	.LVL6:
+  25:Node_report/tool/vtimer.c ****     }
+ 112              		.loc 1 25 40 view .LVU24
+ 113 0028 2368     		ldr	r3, [r4]
+  25:Node_report/tool/vtimer.c ****     }
+ 114              		.loc 1 25 31 view .LVU25
+ 115 002a C31A     		subs	r3, r0, r3
+  25:Node_report/tool/vtimer.c ****     }
+ 116              		.loc 1 25 64 view .LVU26
+ 117 002c 6068     		ldr	r0, [r4, #4]
+  25:Node_report/tool/vtimer.c ****     }
+ 118              		.loc 1 25 54 view .LVU27
+ 119 002e 8342     		cmp	r3, r0
+ 120 0030 34BF     		ite	cc
+ 121 0032 0020     		movcc	r0, #0
+ 122 0034 0120     		movcs	r0, #1
+ 123 0036 F4E7     		b	.L5
+ 124              		.cfi_endproc
+ 125              	.LFE66:
+ 127              		.section	.text.vtimer_update,"ax",%progbits
+ 128              		.align	1
+ 129              		.global	vtimer_update
+ 130              		.syntax unified
+ 131              		.thumb
+ 132              		.thumb_func
+ 134              	vtimer_update:
+ 135              	.LVL7:
+ 136              	.LFB67:
+  28:Node_report/tool/vtimer.c **** 
+  29:Node_report/tool/vtimer.c **** void vtimer_update(struct vtimer *p_timer)
+  30:Node_report/tool/vtimer.c **** {
+ 137              		.loc 1 30 1 is_stmt 1 view -0
+ 138              		.cfi_startproc
+ 139              		@ args = 0, pretend = 0, frame = 0
+ 140              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s 			page 4
+
+
+ 141              		.loc 1 30 1 is_stmt 0 view .LVU29
+ 142 0000 10B5     		push	{r4, lr}
+ 143              	.LCFI2:
+ 144              		.cfi_def_cfa_offset 8
+ 145              		.cfi_offset 4, -8
+ 146              		.cfi_offset 14, -4
+ 147 0002 0446     		mov	r4, r0
+  31:Node_report/tool/vtimer.c ****     p_timer->time_start = HAL_GetTick();
+ 148              		.loc 1 31 5 is_stmt 1 view .LVU30
+ 149              		.loc 1 31 27 is_stmt 0 view .LVU31
+ 150 0004 FFF7FEFF 		bl	HAL_GetTick
+ 151              	.LVL8:
+ 152              		.loc 1 31 25 view .LVU32
+ 153 0008 2060     		str	r0, [r4]
+  32:Node_report/tool/vtimer.c **** }...
+ 154              		.loc 1 32 1 view .LVU33
+ 155 000a 10BD     		pop	{r4, pc}
+ 156              		.loc 1 32 1 view .LVU34
+ 157              		.cfi_endproc
+ 158              	.LFE67:
+ 160              		.text
+ 161              	.Letext0:
+ 162              		.file 2 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 163              		.file 3 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 164              		.file 4 "Node_report/tool/vtimer.h"
+ 165              		.file 5 "Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h"
+ARM GAS  C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 vtimer.c
+C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s:19     .text.vtimer_set:00000000 $t
+C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s:25     .text.vtimer_set:00000000 vtimer_set
+C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s:58     .text.vtimer_expire:00000000 $t
+C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s:64     .text.vtimer_expire:00000000 vtimer_expire
+C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s:128    .text.vtimer_update:00000000 $t
+C:\Users\user\AppData\Local\Temp\cc7zD2Dv.s:134    .text.vtimer_update:00000000 vtimer_update
+
+UNDEFINED SYMBOLS
+HAL_GetTick

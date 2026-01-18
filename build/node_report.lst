@@ -1,0 +1,336 @@
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccw6hnFh.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.arch armv7-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"node_report.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Node_report/code/node_report.c"
+  18              		.section	.text.node_report_list_init,"ax",%progbits
+  19              		.align	1
+  20              		.global	node_report_list_init
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	node_report_list_init:
+  26              	.LFB68:
+   1:Node_report/code/node_report.c **** #include "node_report.h"
+   2:Node_report/code/node_report.c **** 
+   3:Node_report/code/node_report.c **** #include "stdio.h"
+   4:Node_report/code/node_report.c **** 
+   5:Node_report/code/node_report.c **** #include "list.h"
+   6:Node_report/code/node_report.c **** 
+   7:Node_report/code/node_report.c **** LIST(node_report_list);
+   8:Node_report/code/node_report.c **** 
+   9:Node_report/code/node_report.c **** /**
+  10:Node_report/code/node_report.c ****  * @function:   node_report_list_init
+  11:Node_report/code/node_report.c ****  * @brief:      节点上报列表初始化
+  12:Node_report/code/node_report.c ****  */
+  13:Node_report/code/node_report.c **** void node_report_list_init(void)
+  14:Node_report/code/node_report.c **** {
+  27              		.loc 1 14 1 view -0
+  28              		.cfi_startproc
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31 0000 08B5     		push	{r3, lr}
+  32              	.LCFI0:
+  33              		.cfi_def_cfa_offset 8
+  34              		.cfi_offset 3, -8
+  35              		.cfi_offset 14, -4
+  15:Node_report/code/node_report.c ****     list_init(node_report_list);
+  36              		.loc 1 15 5 view .LVU1
+  37 0002 0248     		ldr	r0, .L3
+  38 0004 FFF7FEFF 		bl	list_init
+  39              	.LVL0:
+  16:Node_report/code/node_report.c **** }
+  40              		.loc 1 16 1 is_stmt 0 view .LVU2
+  41 0008 08BD     		pop	{r3, pc}
+  42              	.L4:
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccw6hnFh.s 			page 2
+
+
+  43 000a 00BF     		.align	2
+  44              	.L3:
+  45 000c 00000000 		.word	node_report_list_list
+  46              		.cfi_endproc
+  47              	.LFE68:
+  49              		.section	.text.node_report_list_add,"ax",%progbits
+  50              		.align	1
+  51              		.global	node_report_list_add
+  52              		.syntax unified
+  53              		.thumb
+  54              		.thumb_func
+  56              	node_report_list_add:
+  57              	.LVL1:
+  58              	.LFB69:
+  17:Node_report/code/node_report.c **** 
+  18:Node_report/code/node_report.c **** /**
+  19:Node_report/code/node_report.c ****  * @function:   node_report_list_add
+  20:Node_report/code/node_report.c ****  * @breif:      节点上报列表添加
+  21:Node_report/code/node_report.c ****  */
+  22:Node_report/code/node_report.c **** void node_report_list_add(struct node_report_t *node, struct vtimer *_vtimer, node_type type, uint3
+  23:Node_report/code/node_report.c **** {
+  59              		.loc 1 23 1 is_stmt 1 view -0
+  60              		.cfi_startproc
+  61              		@ args = 12, pretend = 0, frame = 0
+  62              		@ frame_needed = 0, uses_anonymous_args = 0
+  63              		.loc 1 23 1 is_stmt 0 view .LVU4
+  64 0000 10B5     		push	{r4, lr}
+  65              	.LCFI1:
+  66              		.cfi_def_cfa_offset 8
+  67              		.cfi_offset 4, -8
+  68              		.cfi_offset 14, -4
+  69 0002 0446     		mov	r4, r0
+  70 0004 0846     		mov	r0, r1
+  71              	.LVL2:
+  24:Node_report/code/node_report.c ****     node->_vtimer = _vtimer;
+  72              		.loc 1 24 5 is_stmt 1 view .LVU5
+  73              		.loc 1 24 19 is_stmt 0 view .LVU6
+  74 0006 A160     		str	r1, [r4, #8]
+  25:Node_report/code/node_report.c ****     node->node_report_type = type;
+  75              		.loc 1 25 5 is_stmt 1 view .LVU7
+  76              		.loc 1 25 28 is_stmt 0 view .LVU8
+  77 0008 2270     		strb	r2, [r4]
+  26:Node_report/code/node_report.c ****     node->report_flag = report_flag_fn;
+  78              		.loc 1 26 5 is_stmt 1 view .LVU9
+  79              		.loc 1 26 23 is_stmt 0 view .LVU10
+  80 000a 039A     		ldr	r2, [sp, #12]
+  81              	.LVL3:
+  82              		.loc 1 26 23 view .LVU11
+  83 000c E260     		str	r2, [r4, #12]
+  27:Node_report/code/node_report.c ****     node->node_index = indx;
+  84              		.loc 1 27 5 is_stmt 1 view .LVU12
+  85              		.loc 1 27 22 is_stmt 0 view .LVU13
+  86 000e 6360     		str	r3, [r4, #4]
+  28:Node_report/code/node_report.c ****     vtimer_set(node->_vtimer, timeout);
+  87              		.loc 1 28 5 is_stmt 1 view .LVU14
+  88 0010 0299     		ldr	r1, [sp, #8]
+  89              	.LVL4:
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccw6hnFh.s 			page 3
+
+
+  90              		.loc 1 28 5 is_stmt 0 view .LVU15
+  91 0012 FFF7FEFF 		bl	vtimer_set
+  92              	.LVL5:
+  29:Node_report/code/node_report.c ****     node->report_callback = callback;
+  93              		.loc 1 29 5 is_stmt 1 view .LVU16
+  94              		.loc 1 29 27 is_stmt 0 view .LVU17
+  95 0016 049B     		ldr	r3, [sp, #16]
+  96 0018 2361     		str	r3, [r4, #16]
+  30:Node_report/code/node_report.c **** 
+  31:Node_report/code/node_report.c ****     list_add(node_report_list, node);
+  97              		.loc 1 31 5 is_stmt 1 view .LVU18
+  98 001a 2146     		mov	r1, r4
+  99 001c 0148     		ldr	r0, .L7
+ 100 001e FFF7FEFF 		bl	list_add
+ 101              	.LVL6:
+  32:Node_report/code/node_report.c **** }
+ 102              		.loc 1 32 1 is_stmt 0 view .LVU19
+ 103 0022 10BD     		pop	{r4, pc}
+ 104              	.LVL7:
+ 105              	.L8:
+ 106              		.loc 1 32 1 view .LVU20
+ 107              		.align	2
+ 108              	.L7:
+ 109 0024 00000000 		.word	node_report_list_list
+ 110              		.cfi_endproc
+ 111              	.LFE69:
+ 113              		.section	.text.node_report_list_poll,"ax",%progbits
+ 114              		.align	1
+ 115              		.global	node_report_list_poll
+ 116              		.syntax unified
+ 117              		.thumb
+ 118              		.thumb_func
+ 120              	node_report_list_poll:
+ 121              	.LFB70:
+  33:Node_report/code/node_report.c **** 
+  34:Node_report/code/node_report.c **** /**
+  35:Node_report/code/node_report.c ****  * @function:   node_report_list_poll
+  36:Node_report/code/node_report.c ****  * @breif:      节点上报列表轮询
+  37:Node_report/code/node_report.c ****  * @note:       取决于标志位什么时候改变
+  38:Node_report/code/node_report.c ****  */
+  39:Node_report/code/node_report.c **** void node_report_list_poll(void)
+  40:Node_report/code/node_report.c **** {
+ 122              		.loc 1 40 1 is_stmt 1 view -0
+ 123              		.cfi_startproc
+ 124              		@ args = 0, pretend = 0, frame = 0
+ 125              		@ frame_needed = 0, uses_anonymous_args = 0
+ 126 0000 10B5     		push	{r4, lr}
+ 127              	.LCFI2:
+ 128              		.cfi_def_cfa_offset 8
+ 129              		.cfi_offset 4, -8
+ 130              		.cfi_offset 14, -4
+  41:Node_report/code/node_report.c ****     struct node_report_t *node = list_head(node_report_list);
+ 131              		.loc 1 41 5 view .LVU22
+ 132              		.loc 1 41 34 is_stmt 0 view .LVU23
+ 133 0002 0D48     		ldr	r0, .L15
+ 134 0004 FFF7FEFF 		bl	list_head
+ 135              	.LVL8:
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccw6hnFh.s 			page 4
+
+
+ 136 0008 0446     		mov	r4, r0
+ 137              	.LVL9:
+  42:Node_report/code/node_report.c **** 
+  43:Node_report/code/node_report.c ****     while (node)
+ 138              		.loc 1 43 5 is_stmt 1 view .LVU24
+ 139              		.loc 1 43 11 is_stmt 0 view .LVU25
+ 140 000a 03E0     		b	.L10
+ 141              	.LVL10:
+ 142              	.L11:
+  44:Node_report/code/node_report.c ****     {
+  45:Node_report/code/node_report.c ****         if (vtimer_expire(node->_vtimer) && node->report_flag())
+  46:Node_report/code/node_report.c ****         {
+  47:Node_report/code/node_report.c ****             node->report_callback();
+  48:Node_report/code/node_report.c ****             vtimer_update(node->_vtimer);
+  49:Node_report/code/node_report.c ****         }
+  50:Node_report/code/node_report.c **** 
+  51:Node_report/code/node_report.c ****         node = list_item_next(node);
+ 143              		.loc 1 51 9 is_stmt 1 view .LVU26
+ 144              		.loc 1 51 16 is_stmt 0 view .LVU27
+ 145 000c 2046     		mov	r0, r4
+ 146 000e FFF7FEFF 		bl	list_item_next
+ 147              	.LVL11:
+ 148 0012 0446     		mov	r4, r0
+ 149              	.LVL12:
+ 150              	.L10:
+  43:Node_report/code/node_report.c ****     {
+ 151              		.loc 1 43 12 is_stmt 1 view .LVU28
+ 152 0014 74B1     		cbz	r4, .L14
+  45:Node_report/code/node_report.c ****         {
+ 153              		.loc 1 45 9 view .LVU29
+  45:Node_report/code/node_report.c ****         {
+ 154              		.loc 1 45 13 is_stmt 0 view .LVU30
+ 155 0016 A068     		ldr	r0, [r4, #8]
+ 156              	.LVL13:
+  45:Node_report/code/node_report.c ****         {
+ 157              		.loc 1 45 13 view .LVU31
+ 158 0018 FFF7FEFF 		bl	vtimer_expire
+ 159              	.LVL14:
+  45:Node_report/code/node_report.c ****         {
+ 160              		.loc 1 45 12 view .LVU32
+ 161 001c 0028     		cmp	r0, #0
+ 162 001e F5D0     		beq	.L11
+  45:Node_report/code/node_report.c ****         {
+ 163              		.loc 1 45 49 discriminator 1 view .LVU33
+ 164 0020 E368     		ldr	r3, [r4, #12]
+  45:Node_report/code/node_report.c ****         {
+ 165              		.loc 1 45 45 discriminator 1 view .LVU34
+ 166 0022 9847     		blx	r3
+ 167              	.LVL15:
+  45:Node_report/code/node_report.c ****         {
+ 168              		.loc 1 45 42 discriminator 1 view .LVU35
+ 169 0024 0028     		cmp	r0, #0
+ 170 0026 F1D0     		beq	.L11
+  47:Node_report/code/node_report.c ****             vtimer_update(node->_vtimer);
+ 171              		.loc 1 47 13 is_stmt 1 view .LVU36
+  47:Node_report/code/node_report.c ****             vtimer_update(node->_vtimer);
+ 172              		.loc 1 47 17 is_stmt 0 view .LVU37
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccw6hnFh.s 			page 5
+
+
+ 173 0028 2369     		ldr	r3, [r4, #16]
+  47:Node_report/code/node_report.c ****             vtimer_update(node->_vtimer);
+ 174              		.loc 1 47 13 view .LVU38
+ 175 002a 9847     		blx	r3
+ 176              	.LVL16:
+  48:Node_report/code/node_report.c ****         }
+ 177              		.loc 1 48 13 is_stmt 1 view .LVU39
+ 178 002c A068     		ldr	r0, [r4, #8]
+ 179 002e FFF7FEFF 		bl	vtimer_update
+ 180              	.LVL17:
+ 181 0032 EBE7     		b	.L11
+ 182              	.LVL18:
+ 183              	.L14:
+  52:Node_report/code/node_report.c ****     }
+  53:Node_report/code/node_report.c **** }
+ 184              		.loc 1 53 1 is_stmt 0 view .LVU40
+ 185 0034 10BD     		pop	{r4, pc}
+ 186              	.L16:
+ 187 0036 00BF     		.align	2
+ 188              	.L15:
+ 189 0038 00000000 		.word	node_report_list_list
+ 190              		.cfi_endproc
+ 191              	.LFE70:
+ 193              		.section	.text.report_all_time_accept,"ax",%progbits
+ 194              		.align	1
+ 195              		.global	report_all_time_accept
+ 196              		.syntax unified
+ 197              		.thumb
+ 198              		.thumb_func
+ 200              	report_all_time_accept:
+ 201              	.LFB71:
+  54:Node_report/code/node_report.c **** 
+  55:Node_report/code/node_report.c **** /**
+  56:Node_report/code/node_report.c ****  * @function：report_all_time_accept
+  57:Node_report/code/node_report.c ****  * @breif:      允许一直上报，就是定时报
+  58:Node_report/code/node_report.c ****  */
+  59:Node_report/code/node_report.c **** 
+  60:Node_report/code/node_report.c **** uint8_t report_all_time_accept(void)
+  61:Node_report/code/node_report.c **** {
+ 202              		.loc 1 61 1 is_stmt 1 view -0
+ 203              		.cfi_startproc
+ 204              		@ args = 0, pretend = 0, frame = 0
+ 205              		@ frame_needed = 0, uses_anonymous_args = 0
+ 206              		@ link register save eliminated.
+  62:Node_report/code/node_report.c ****     return 1;
+ 207              		.loc 1 62 5 view .LVU42
+  63:Node_report/code/node_report.c **** }
+ 208              		.loc 1 63 1 is_stmt 0 view .LVU43
+ 209 0000 0120     		movs	r0, #1
+ 210 0002 7047     		bx	lr
+ 211              		.cfi_endproc
+ 212              	.LFE71:
+ 214              		.section	.bss.node_report_list_list,"aw",%nobits
+ 215              		.align	2
+ 218              	node_report_list_list:
+ 219 0000 00000000 		.space	4
+ 220              		.text
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccw6hnFh.s 			page 6
+
+
+ 221              	.Letext0:
+ 222              		.file 2 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 223              		.file 3 "c:\\program files (x86)\\arm gnu toolchain arm-none-eabi\\12.2 mpacbti-rel1\\arm-none-eab
+ 224              		.file 4 "Node_report/tool/vtimer.h"
+ 225              		.file 5 "Node_report/code/node_report.h"
+ 226              		.file 6 "Node_report/tool/list.h"
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccw6hnFh.s 			page 7
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 node_report.c
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:19     .text.node_report_list_init:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:25     .text.node_report_list_init:00000000 node_report_list_init
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:45     .text.node_report_list_init:0000000c $d
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:218    .bss.node_report_list_list:00000000 node_report_list_list
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:50     .text.node_report_list_add:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:56     .text.node_report_list_add:00000000 node_report_list_add
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:109    .text.node_report_list_add:00000024 $d
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:114    .text.node_report_list_poll:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:120    .text.node_report_list_poll:00000000 node_report_list_poll
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:189    .text.node_report_list_poll:00000038 $d
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:194    .text.report_all_time_accept:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:200    .text.report_all_time_accept:00000000 report_all_time_accept
+C:\Users\user\AppData\Local\Temp\ccw6hnFh.s:215    .bss.node_report_list_list:00000000 $d
+
+UNDEFINED SYMBOLS
+list_init
+vtimer_set
+list_add
+list_head
+list_item_next
+vtimer_expire
+vtimer_update

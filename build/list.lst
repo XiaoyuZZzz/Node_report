@@ -1,0 +1,977 @@
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 1
+
+
+   1              		.cpu cortex-m3
+   2              		.arch armv7-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 1
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"list.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.file 1 "Node_report/tool/list.c"
+  18              		.section	.text.list_init,"ax",%progbits
+  19              		.align	1
+  20              		.global	list_init
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	list_init:
+  26              	.LVL0:
+  27              	.LFB0:
+   1:Node_report/tool/list.c **** /*
+   2:Node_report/tool/list.c ****  * Copyright (c) 2004, Swedish Institute of Computer Science.
+   3:Node_report/tool/list.c ****  * All rights reserved.
+   4:Node_report/tool/list.c ****  *
+   5:Node_report/tool/list.c ****  * Redistribution and use in source and binary forms, with or without
+   6:Node_report/tool/list.c ****  * modification, are permitted provided that the following conditions
+   7:Node_report/tool/list.c ****  * are met:
+   8:Node_report/tool/list.c ****  * 1. Redistributions of source code must retain the above copyright
+   9:Node_report/tool/list.c ****  *    notice, this list of conditions and the following disclaimer.
+  10:Node_report/tool/list.c ****  * 2. Redistributions in binary form must reproduce the above copyright
+  11:Node_report/tool/list.c ****  *    notice, this list of conditions and the following disclaimer in the
+  12:Node_report/tool/list.c ****  *    documentation and/or other materials provided with the distribution.
+  13:Node_report/tool/list.c ****  * 3. Neither the name of the Institute nor the names of its contributors
+  14:Node_report/tool/list.c ****  *    may be used to endorse or promote products derived from this software
+  15:Node_report/tool/list.c ****  *    without specific prior written permission.
+  16:Node_report/tool/list.c ****  *
+  17:Node_report/tool/list.c ****  * THIS SOFTWARE IS PROVIDED BY THE INSTITUTE AND CONTRIBUTORS ``AS IS'' AND
+  18:Node_report/tool/list.c ****  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  19:Node_report/tool/list.c ****  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  20:Node_report/tool/list.c ****  * ARE DISCLAIMED.  IN NO EVENT SHALL THE INSTITUTE OR CONTRIBUTORS BE LIABLE
+  21:Node_report/tool/list.c ****  * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  22:Node_report/tool/list.c ****  * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+  23:Node_report/tool/list.c ****  * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  24:Node_report/tool/list.c ****  * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+  25:Node_report/tool/list.c ****  * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+  26:Node_report/tool/list.c ****  * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+  27:Node_report/tool/list.c ****  * SUCH DAMAGE.
+  28:Node_report/tool/list.c ****  *
+  29:Node_report/tool/list.c ****  * This file is part of the Contiki operating system.
+  30:Node_report/tool/list.c ****  *
+  31:Node_report/tool/list.c ****  * Author: Adam Dunkels <adam@sics.se>
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 2
+
+
+  32:Node_report/tool/list.c ****  *
+  33:Node_report/tool/list.c ****  */
+  34:Node_report/tool/list.c **** 
+  35:Node_report/tool/list.c **** /**
+  36:Node_report/tool/list.c ****  * \file
+  37:Node_report/tool/list.c ****  * Linked list library implementation.
+  38:Node_report/tool/list.c ****  *
+  39:Node_report/tool/list.c ****  * \author Adam Dunkels <adam@sics.se>
+  40:Node_report/tool/list.c ****  *
+  41:Node_report/tool/list.c ****  */
+  42:Node_report/tool/list.c **** 
+  43:Node_report/tool/list.c **** /**
+  44:Node_report/tool/list.c ****  * \addtogroup list
+  45:Node_report/tool/list.c ****  * @{
+  46:Node_report/tool/list.c ****  */
+  47:Node_report/tool/list.c **** 
+  48:Node_report/tool/list.c **** #include "list.h"
+  49:Node_report/tool/list.c **** 
+  50:Node_report/tool/list.c **** #define NULL 0
+  51:Node_report/tool/list.c **** 
+  52:Node_report/tool/list.c **** struct list
+  53:Node_report/tool/list.c **** {
+  54:Node_report/tool/list.c ****     struct list *next;
+  55:Node_report/tool/list.c **** };
+  56:Node_report/tool/list.c **** 
+  57:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+  58:Node_report/tool/list.c **** /**
+  59:Node_report/tool/list.c ****  * Initialize a list.
+  60:Node_report/tool/list.c ****  *
+  61:Node_report/tool/list.c ****  * This function initalizes a list. The list will be empty after this
+  62:Node_report/tool/list.c ****  * function has been called.
+  63:Node_report/tool/list.c ****  *
+  64:Node_report/tool/list.c ****  * \param list The list to be initialized.
+  65:Node_report/tool/list.c ****  */
+  66:Node_report/tool/list.c **** void list_init(list_t list)
+  67:Node_report/tool/list.c **** {
+  28              		.loc 1 67 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+  68:Node_report/tool/list.c ****     *list = NULL;
+  33              		.loc 1 68 5 view .LVU1
+  34              		.loc 1 68 11 is_stmt 0 view .LVU2
+  35 0000 0023     		movs	r3, #0
+  36 0002 0360     		str	r3, [r0]
+  69:Node_report/tool/list.c **** }
+  37              		.loc 1 69 1 view .LVU3
+  38 0004 7047     		bx	lr
+  39              		.cfi_endproc
+  40              	.LFE0:
+  42              		.section	.text.list_head,"ax",%progbits
+  43              		.align	1
+  44              		.global	list_head
+  45              		.syntax unified
+  46              		.thumb
+  47              		.thumb_func
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 3
+
+
+  49              	list_head:
+  50              	.LVL1:
+  51              	.LFB1:
+  70:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+  71:Node_report/tool/list.c **** /**
+  72:Node_report/tool/list.c ****  * Get a pointer to the first element of a list.
+  73:Node_report/tool/list.c ****  *
+  74:Node_report/tool/list.c ****  * This function returns a pointer to the first element of the
+  75:Node_report/tool/list.c ****  * list. The element will \b not be removed from the list.
+  76:Node_report/tool/list.c ****  *
+  77:Node_report/tool/list.c ****  * \param list The list.
+  78:Node_report/tool/list.c ****  * \return A pointer to the first element on the list.
+  79:Node_report/tool/list.c ****  *
+  80:Node_report/tool/list.c ****  * \sa list_tail()
+  81:Node_report/tool/list.c ****  */
+  82:Node_report/tool/list.c **** void *
+  83:Node_report/tool/list.c **** list_head(list_t list)
+  84:Node_report/tool/list.c **** {
+  52              		.loc 1 84 1 is_stmt 1 view -0
+  53              		.cfi_startproc
+  54              		@ args = 0, pretend = 0, frame = 0
+  55              		@ frame_needed = 0, uses_anonymous_args = 0
+  56              		@ link register save eliminated.
+  85:Node_report/tool/list.c ****     return *list;
+  57              		.loc 1 85 5 view .LVU5
+  86:Node_report/tool/list.c **** }
+  58              		.loc 1 86 1 is_stmt 0 view .LVU6
+  59 0000 0068     		ldr	r0, [r0]
+  60              	.LVL2:
+  61              		.loc 1 86 1 view .LVU7
+  62 0002 7047     		bx	lr
+  63              		.cfi_endproc
+  64              	.LFE1:
+  66              		.section	.text.list_copy,"ax",%progbits
+  67              		.align	1
+  68              		.global	list_copy
+  69              		.syntax unified
+  70              		.thumb
+  71              		.thumb_func
+  73              	list_copy:
+  74              	.LVL3:
+  75              	.LFB2:
+  87:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+  88:Node_report/tool/list.c **** /**
+  89:Node_report/tool/list.c ****  * Duplicate a list.
+  90:Node_report/tool/list.c ****  *
+  91:Node_report/tool/list.c ****  * This function duplicates a list by copying the list reference, but
+  92:Node_report/tool/list.c ****  * not the elements.
+  93:Node_report/tool/list.c ****  *
+  94:Node_report/tool/list.c ****  * \note This function does \b not copy the elements of the list, but
+  95:Node_report/tool/list.c ****  * merely duplicates the pointer to the first element of the list.
+  96:Node_report/tool/list.c ****  *
+  97:Node_report/tool/list.c ****  * \param dest The destination list.
+  98:Node_report/tool/list.c ****  * \param src The source list.
+  99:Node_report/tool/list.c ****  */
+ 100:Node_report/tool/list.c **** void list_copy(list_t dest, list_t src)
+ 101:Node_report/tool/list.c **** {
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 4
+
+
+  76              		.loc 1 101 1 is_stmt 1 view -0
+  77              		.cfi_startproc
+  78              		@ args = 0, pretend = 0, frame = 0
+  79              		@ frame_needed = 0, uses_anonymous_args = 0
+  80              		@ link register save eliminated.
+ 102:Node_report/tool/list.c ****     *dest = *src;
+  81              		.loc 1 102 5 view .LVU9
+  82              		.loc 1 102 13 is_stmt 0 view .LVU10
+  83 0000 0B68     		ldr	r3, [r1]
+  84              		.loc 1 102 11 view .LVU11
+  85 0002 0360     		str	r3, [r0]
+ 103:Node_report/tool/list.c **** }
+  86              		.loc 1 103 1 view .LVU12
+  87 0004 7047     		bx	lr
+  88              		.cfi_endproc
+  89              	.LFE2:
+  91              		.section	.text.list_tail,"ax",%progbits
+  92              		.align	1
+  93              		.global	list_tail
+  94              		.syntax unified
+  95              		.thumb
+  96              		.thumb_func
+  98              	list_tail:
+  99              	.LVL4:
+ 100              	.LFB3:
+ 104:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 105:Node_report/tool/list.c **** /**
+ 106:Node_report/tool/list.c ****  * Get the tail of a list.
+ 107:Node_report/tool/list.c ****  *
+ 108:Node_report/tool/list.c ****  * This function returns a pointer to the elements following the first
+ 109:Node_report/tool/list.c ****  * element of a list. No elements are removed by this function.
+ 110:Node_report/tool/list.c ****  *
+ 111:Node_report/tool/list.c ****  * \param list The list
+ 112:Node_report/tool/list.c ****  * \return A pointer to the element after the first element on the list.
+ 113:Node_report/tool/list.c ****  *
+ 114:Node_report/tool/list.c ****  * \sa list_head()
+ 115:Node_report/tool/list.c ****  */
+ 116:Node_report/tool/list.c **** void *
+ 117:Node_report/tool/list.c **** list_tail(list_t list)
+ 118:Node_report/tool/list.c **** {
+ 101              		.loc 1 118 1 is_stmt 1 view -0
+ 102              		.cfi_startproc
+ 103              		@ args = 0, pretend = 0, frame = 0
+ 104              		@ frame_needed = 0, uses_anonymous_args = 0
+ 105              		@ link register save eliminated.
+ 119:Node_report/tool/list.c ****     struct list *l;
+ 106              		.loc 1 119 5 view .LVU14
+ 120:Node_report/tool/list.c **** 
+ 121:Node_report/tool/list.c ****     if (*list == NULL)
+ 107              		.loc 1 121 5 view .LVU15
+ 108              		.loc 1 121 9 is_stmt 0 view .LVU16
+ 109 0000 0368     		ldr	r3, [r0]
+ 110              		.loc 1 121 8 view .LVU17
+ 111 0002 23B1     		cbz	r3, .L7
+ 112              	.LVL5:
+ 113              	.L6:
+ 122:Node_report/tool/list.c ****     {
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 5
+
+
+ 123:Node_report/tool/list.c ****         return NULL;
+ 124:Node_report/tool/list.c ****     }
+ 125:Node_report/tool/list.c **** 
+ 126:Node_report/tool/list.c ****     for (l = *list; l->next != NULL; l = l->next)
+ 114              		.loc 1 126 29 is_stmt 1 discriminator 1 view .LVU18
+ 115 0004 1846     		mov	r0, r3
+ 116              		.loc 1 126 22 is_stmt 0 discriminator 1 view .LVU19
+ 117 0006 1B68     		ldr	r3, [r3]
+ 118              	.LVL6:
+ 119              		.loc 1 126 29 discriminator 1 view .LVU20
+ 120 0008 002B     		cmp	r3, #0
+ 121 000a FBD1     		bne	.L6
+ 122 000c 7047     		bx	lr
+ 123              	.LVL7:
+ 124              	.L7:
+ 123:Node_report/tool/list.c ****     }
+ 125              		.loc 1 123 16 view .LVU21
+ 126 000e 1846     		mov	r0, r3
+ 127              	.LVL8:
+ 127:Node_report/tool/list.c ****         ;
+ 128:Node_report/tool/list.c **** 
+ 129:Node_report/tool/list.c ****     return l;
+ 130:Node_report/tool/list.c **** }
+ 128              		.loc 1 130 1 view .LVU22
+ 129 0010 7047     		bx	lr
+ 130              		.cfi_endproc
+ 131              	.LFE3:
+ 133              		.section	.text.list_chop,"ax",%progbits
+ 134              		.align	1
+ 135              		.global	list_chop
+ 136              		.syntax unified
+ 137              		.thumb
+ 138              		.thumb_func
+ 140              	list_chop:
+ 141              	.LVL9:
+ 142              	.LFB6:
+ 131:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 132:Node_report/tool/list.c **** /**
+ 133:Node_report/tool/list.c ****  * Add an item at the end of a list.
+ 134:Node_report/tool/list.c ****  *
+ 135:Node_report/tool/list.c ****  * This function adds an item to the end of the list.
+ 136:Node_report/tool/list.c ****  *
+ 137:Node_report/tool/list.c ****  * \param list The list.
+ 138:Node_report/tool/list.c ****  * \param item A pointer to the item to be added.
+ 139:Node_report/tool/list.c ****  *
+ 140:Node_report/tool/list.c ****  * \sa list_push()
+ 141:Node_report/tool/list.c ****  *
+ 142:Node_report/tool/list.c ****  */
+ 143:Node_report/tool/list.c **** void list_add(list_t list, void *item)
+ 144:Node_report/tool/list.c **** {
+ 145:Node_report/tool/list.c ****     struct list *l;
+ 146:Node_report/tool/list.c **** 
+ 147:Node_report/tool/list.c ****     /* Make sure not to add the same element twice */
+ 148:Node_report/tool/list.c ****     list_remove(list, item);
+ 149:Node_report/tool/list.c **** 
+ 150:Node_report/tool/list.c ****     ((struct list *)item)->next = NULL;
+ 151:Node_report/tool/list.c **** 
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 6
+
+
+ 152:Node_report/tool/list.c ****     l = list_tail(list);
+ 153:Node_report/tool/list.c **** 
+ 154:Node_report/tool/list.c ****     if (l == NULL)
+ 155:Node_report/tool/list.c ****     {
+ 156:Node_report/tool/list.c ****         *list = item;
+ 157:Node_report/tool/list.c ****     }
+ 158:Node_report/tool/list.c ****     else
+ 159:Node_report/tool/list.c ****     {
+ 160:Node_report/tool/list.c ****         l->next = item;
+ 161:Node_report/tool/list.c ****     }
+ 162:Node_report/tool/list.c **** }
+ 163:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 164:Node_report/tool/list.c **** /**
+ 165:Node_report/tool/list.c ****  * Add an item to the start of the list.
+ 166:Node_report/tool/list.c ****  */
+ 167:Node_report/tool/list.c **** void list_push(list_t list, void *item)
+ 168:Node_report/tool/list.c **** {
+ 169:Node_report/tool/list.c ****     /*  struct list *l;*/
+ 170:Node_report/tool/list.c **** 
+ 171:Node_report/tool/list.c ****     /* Make sure not to add the same element twice */
+ 172:Node_report/tool/list.c ****     list_remove(list, item);
+ 173:Node_report/tool/list.c **** 
+ 174:Node_report/tool/list.c ****     ((struct list *)item)->next = *list;
+ 175:Node_report/tool/list.c ****     *list = item;
+ 176:Node_report/tool/list.c **** }
+ 177:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 178:Node_report/tool/list.c **** /**
+ 179:Node_report/tool/list.c ****  * Remove the last object on the list.
+ 180:Node_report/tool/list.c ****  *
+ 181:Node_report/tool/list.c ****  * This function removes the last object on the list and returns it.
+ 182:Node_report/tool/list.c ****  *
+ 183:Node_report/tool/list.c ****  * \param list The list
+ 184:Node_report/tool/list.c ****  * \return The removed object
+ 185:Node_report/tool/list.c ****  *
+ 186:Node_report/tool/list.c ****  */
+ 187:Node_report/tool/list.c **** void *
+ 188:Node_report/tool/list.c **** list_chop(list_t list)
+ 189:Node_report/tool/list.c **** {
+ 143              		.loc 1 189 1 is_stmt 1 view -0
+ 144              		.cfi_startproc
+ 145              		@ args = 0, pretend = 0, frame = 0
+ 146              		@ frame_needed = 0, uses_anonymous_args = 0
+ 147              		@ link register save eliminated.
+ 148              		.loc 1 189 1 is_stmt 0 view .LVU24
+ 149 0000 0346     		mov	r3, r0
+ 190:Node_report/tool/list.c ****     struct list *l, *r;
+ 150              		.loc 1 190 5 is_stmt 1 view .LVU25
+ 191:Node_report/tool/list.c **** 
+ 192:Node_report/tool/list.c ****     if (*list == NULL)
+ 151              		.loc 1 192 5 view .LVU26
+ 152              		.loc 1 192 9 is_stmt 0 view .LVU27
+ 153 0002 0068     		ldr	r0, [r0]
+ 154              	.LVL10:
+ 155              		.loc 1 192 8 view .LVU28
+ 156 0004 38B1     		cbz	r0, .L8
+ 193:Node_report/tool/list.c ****     {
+ 194:Node_report/tool/list.c ****         return NULL;
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 7
+
+
+ 195:Node_report/tool/list.c ****     }
+ 196:Node_report/tool/list.c ****     if (((struct list *)*list)->next == NULL)
+ 157              		.loc 1 196 5 is_stmt 1 view .LVU29
+ 158              		.loc 1 196 31 is_stmt 0 view .LVU30
+ 159 0006 0268     		ldr	r2, [r0]
+ 160              		.loc 1 196 8 view .LVU31
+ 161 0008 32B1     		cbz	r2, .L11
+ 162              	.LVL11:
+ 163              	.L10:
+ 197:Node_report/tool/list.c ****     {
+ 198:Node_report/tool/list.c ****         l = *list;
+ 199:Node_report/tool/list.c ****         *list = NULL;
+ 200:Node_report/tool/list.c ****         return l;
+ 201:Node_report/tool/list.c ****     }
+ 202:Node_report/tool/list.c **** 
+ 203:Node_report/tool/list.c ****     for (l = *list; l->next->next != NULL; l = l->next)
+ 164              		.loc 1 203 35 is_stmt 1 discriminator 1 view .LVU32
+ 165 000a 0246     		mov	r2, r0
+ 166              		.loc 1 203 22 is_stmt 0 discriminator 1 view .LVU33
+ 167 000c 0068     		ldr	r0, [r0]
+ 168              	.LVL12:
+ 169              		.loc 1 203 28 discriminator 1 view .LVU34
+ 170 000e 0368     		ldr	r3, [r0]
+ 171              		.loc 1 203 35 discriminator 1 view .LVU35
+ 172 0010 002B     		cmp	r3, #0
+ 173 0012 FAD1     		bne	.L10
+ 204:Node_report/tool/list.c ****         ;
+ 205:Node_report/tool/list.c **** 
+ 206:Node_report/tool/list.c ****     r = l->next;
+ 174              		.loc 1 206 5 is_stmt 1 view .LVU36
+ 175              	.LVL13:
+ 207:Node_report/tool/list.c ****     l->next = NULL;
+ 176              		.loc 1 207 5 view .LVU37
+ 177              		.loc 1 207 13 is_stmt 0 view .LVU38
+ 178 0014 1360     		str	r3, [r2]
+ 208:Node_report/tool/list.c **** 
+ 209:Node_report/tool/list.c ****     return r;
+ 179              		.loc 1 209 5 is_stmt 1 view .LVU39
+ 180              	.LVL14:
+ 181              	.L8:
+ 210:Node_report/tool/list.c **** }
+ 182              		.loc 1 210 1 is_stmt 0 view .LVU40
+ 183 0016 7047     		bx	lr
+ 184              	.LVL15:
+ 185              	.L11:
+ 198:Node_report/tool/list.c ****         *list = NULL;
+ 186              		.loc 1 198 9 is_stmt 1 view .LVU41
+ 199:Node_report/tool/list.c ****         return l;
+ 187              		.loc 1 199 9 view .LVU42
+ 199:Node_report/tool/list.c ****         return l;
+ 188              		.loc 1 199 15 is_stmt 0 view .LVU43
+ 189 0018 1A60     		str	r2, [r3]
+ 200:Node_report/tool/list.c ****     }
+ 190              		.loc 1 200 9 is_stmt 1 view .LVU44
+ 200:Node_report/tool/list.c ****     }
+ 191              		.loc 1 200 16 is_stmt 0 view .LVU45
+ 192 001a 7047     		bx	lr
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 8
+
+
+ 193              		.cfi_endproc
+ 194              	.LFE6:
+ 196              		.section	.text.list_pop,"ax",%progbits
+ 197              		.align	1
+ 198              		.global	list_pop
+ 199              		.syntax unified
+ 200              		.thumb
+ 201              		.thumb_func
+ 203              	list_pop:
+ 204              	.LVL16:
+ 205              	.LFB7:
+ 211:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 212:Node_report/tool/list.c **** /**
+ 213:Node_report/tool/list.c ****  * Remove the first object on a list.
+ 214:Node_report/tool/list.c ****  *
+ 215:Node_report/tool/list.c ****  * This function removes the first object on the list and returns a
+ 216:Node_report/tool/list.c ****  * pointer to it.
+ 217:Node_report/tool/list.c ****  *
+ 218:Node_report/tool/list.c ****  * \param list The list.
+ 219:Node_report/tool/list.c ****  * \return Pointer to the removed element of list.
+ 220:Node_report/tool/list.c ****  */
+ 221:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 222:Node_report/tool/list.c **** void *
+ 223:Node_report/tool/list.c **** list_pop(list_t list)
+ 224:Node_report/tool/list.c **** {
+ 206              		.loc 1 224 1 is_stmt 1 view -0
+ 207              		.cfi_startproc
+ 208              		@ args = 0, pretend = 0, frame = 0
+ 209              		@ frame_needed = 0, uses_anonymous_args = 0
+ 210              		@ link register save eliminated.
+ 211              		.loc 1 224 1 is_stmt 0 view .LVU47
+ 212 0000 0346     		mov	r3, r0
+ 225:Node_report/tool/list.c ****     struct list *l;
+ 213              		.loc 1 225 5 is_stmt 1 view .LVU48
+ 226:Node_report/tool/list.c ****     l = *list;
+ 214              		.loc 1 226 5 view .LVU49
+ 215              		.loc 1 226 7 is_stmt 0 view .LVU50
+ 216 0002 0068     		ldr	r0, [r0]
+ 217              	.LVL17:
+ 227:Node_report/tool/list.c ****     if (*list != NULL)
+ 218              		.loc 1 227 5 is_stmt 1 view .LVU51
+ 219              		.loc 1 227 8 is_stmt 0 view .LVU52
+ 220 0004 08B1     		cbz	r0, .L12
+ 228:Node_report/tool/list.c ****     {
+ 229:Node_report/tool/list.c ****         *list = ((struct list *)*list)->next;
+ 221              		.loc 1 229 9 is_stmt 1 view .LVU53
+ 222              		.loc 1 229 39 is_stmt 0 view .LVU54
+ 223 0006 0268     		ldr	r2, [r0]
+ 224              		.loc 1 229 15 view .LVU55
+ 225 0008 1A60     		str	r2, [r3]
+ 230:Node_report/tool/list.c ****     }
+ 231:Node_report/tool/list.c **** 
+ 232:Node_report/tool/list.c ****     return l;
+ 226              		.loc 1 232 5 is_stmt 1 view .LVU56
+ 227              	.L12:
+ 233:Node_report/tool/list.c **** }
+ 228              		.loc 1 233 1 is_stmt 0 view .LVU57
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 9
+
+
+ 229 000a 7047     		bx	lr
+ 230              		.cfi_endproc
+ 231              	.LFE7:
+ 233              		.section	.text.list_remove,"ax",%progbits
+ 234              		.align	1
+ 235              		.global	list_remove
+ 236              		.syntax unified
+ 237              		.thumb
+ 238              		.thumb_func
+ 240              	list_remove:
+ 241              	.LVL18:
+ 242              	.LFB8:
+ 234:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 235:Node_report/tool/list.c **** /**
+ 236:Node_report/tool/list.c ****  * Remove a specific element from a list.
+ 237:Node_report/tool/list.c ****  *
+ 238:Node_report/tool/list.c ****  * This function removes a specified element from the list.
+ 239:Node_report/tool/list.c ****  *
+ 240:Node_report/tool/list.c ****  * \param list The list.
+ 241:Node_report/tool/list.c ****  * \param item The item that is to be removed from the list.
+ 242:Node_report/tool/list.c ****  *
+ 243:Node_report/tool/list.c ****  */
+ 244:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 245:Node_report/tool/list.c **** void list_remove(list_t list, void *item)
+ 246:Node_report/tool/list.c **** {
+ 243              		.loc 1 246 1 is_stmt 1 view -0
+ 244              		.cfi_startproc
+ 245              		@ args = 0, pretend = 0, frame = 0
+ 246              		@ frame_needed = 0, uses_anonymous_args = 0
+ 247              		@ link register save eliminated.
+ 247:Node_report/tool/list.c ****     struct list *l, *r;
+ 248              		.loc 1 247 5 view .LVU59
+ 248:Node_report/tool/list.c **** 
+ 249:Node_report/tool/list.c ****     if (*list == NULL)
+ 249              		.loc 1 249 5 view .LVU60
+ 250              		.loc 1 249 9 is_stmt 0 view .LVU61
+ 251 0000 0368     		ldr	r3, [r0]
+ 252              		.loc 1 249 8 view .LVU62
+ 253 0002 7BB1     		cbz	r3, .L14
+ 250:Node_report/tool/list.c ****     {
+ 251:Node_report/tool/list.c ****         return;
+ 252:Node_report/tool/list.c ****     }
+ 253:Node_report/tool/list.c **** 
+ 254:Node_report/tool/list.c ****     r = NULL;
+ 254              		.loc 1 254 7 view .LVU63
+ 255 0004 0022     		movs	r2, #0
+ 256              	.L16:
+ 257              	.LVL19:
+ 255:Node_report/tool/list.c ****     for (l = *list; l != NULL; l = l->next)
+ 258              		.loc 1 255 23 is_stmt 1 discriminator 1 view .LVU64
+ 259 0006 6BB1     		cbz	r3, .L14
+ 256:Node_report/tool/list.c ****     {
+ 257:Node_report/tool/list.c ****         if (l == item)
+ 260              		.loc 1 257 9 view .LVU65
+ 261              		.loc 1 257 12 is_stmt 0 view .LVU66
+ 262 0008 8B42     		cmp	r3, r1
+ 263 000a 02D0     		beq	.L21
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 10
+
+
+ 258:Node_report/tool/list.c ****         {
+ 259:Node_report/tool/list.c ****             if (r == NULL)
+ 260:Node_report/tool/list.c ****             {
+ 261:Node_report/tool/list.c ****                 /* First on list */
+ 262:Node_report/tool/list.c ****                 *list = l->next;
+ 263:Node_report/tool/list.c ****             }
+ 264:Node_report/tool/list.c ****             else
+ 265:Node_report/tool/list.c ****             {
+ 266:Node_report/tool/list.c ****                 /* Not first on list */
+ 267:Node_report/tool/list.c ****                 r->next = l->next;
+ 268:Node_report/tool/list.c ****             }
+ 269:Node_report/tool/list.c ****             l->next = NULL;
+ 270:Node_report/tool/list.c ****             return;
+ 271:Node_report/tool/list.c ****         }
+ 272:Node_report/tool/list.c ****         r = l;
+ 264              		.loc 1 272 9 is_stmt 1 discriminator 2 view .LVU67
+ 265              	.LVL20:
+ 255:Node_report/tool/list.c ****     {
+ 266              		.loc 1 255 34 discriminator 2 view .LVU68
+ 267              		.loc 1 272 11 is_stmt 0 discriminator 2 view .LVU69
+ 268 000c 1A46     		mov	r2, r3
+ 255:Node_report/tool/list.c ****     {
+ 269              		.loc 1 255 34 discriminator 2 view .LVU70
+ 270 000e 1B68     		ldr	r3, [r3]
+ 271              	.LVL21:
+ 255:Node_report/tool/list.c ****     {
+ 272              		.loc 1 255 34 discriminator 2 view .LVU71
+ 273 0010 F9E7     		b	.L16
+ 274              	.L21:
+ 259:Node_report/tool/list.c ****             {
+ 275              		.loc 1 259 13 is_stmt 1 view .LVU72
+ 259:Node_report/tool/list.c ****             {
+ 276              		.loc 1 259 16 is_stmt 0 view .LVU73
+ 277 0012 22B1     		cbz	r2, .L22
+ 267:Node_report/tool/list.c ****             }
+ 278              		.loc 1 267 17 is_stmt 1 view .LVU74
+ 267:Node_report/tool/list.c ****             }
+ 279              		.loc 1 267 28 is_stmt 0 view .LVU75
+ 280 0014 1968     		ldr	r1, [r3]
+ 281              	.LVL22:
+ 267:Node_report/tool/list.c ****             }
+ 282              		.loc 1 267 25 view .LVU76
+ 283 0016 1160     		str	r1, [r2]
+ 284              	.LVL23:
+ 285              	.L19:
+ 269:Node_report/tool/list.c ****             return;
+ 286              		.loc 1 269 13 is_stmt 1 view .LVU77
+ 269:Node_report/tool/list.c ****             return;
+ 287              		.loc 1 269 21 is_stmt 0 view .LVU78
+ 288 0018 0022     		movs	r2, #0
+ 289 001a 1A60     		str	r2, [r3]
+ 270:Node_report/tool/list.c ****         }
+ 290              		.loc 1 270 13 is_stmt 1 view .LVU79
+ 291 001c 7047     		bx	lr
+ 292              	.LVL24:
+ 293              	.L22:
+ 262:Node_report/tool/list.c ****             }
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 11
+
+
+ 294              		.loc 1 262 17 view .LVU80
+ 262:Node_report/tool/list.c ****             }
+ 295              		.loc 1 262 26 is_stmt 0 view .LVU81
+ 296 001e 1A68     		ldr	r2, [r3]
+ 297              	.LVL25:
+ 262:Node_report/tool/list.c ****             }
+ 298              		.loc 1 262 23 view .LVU82
+ 299 0020 0260     		str	r2, [r0]
+ 300 0022 F9E7     		b	.L19
+ 301              	.LVL26:
+ 302              	.L14:
+ 273:Node_report/tool/list.c ****     }
+ 274:Node_report/tool/list.c **** }
+ 303              		.loc 1 274 1 view .LVU83
+ 304 0024 7047     		bx	lr
+ 305              		.cfi_endproc
+ 306              	.LFE8:
+ 308              		.section	.text.list_add,"ax",%progbits
+ 309              		.align	1
+ 310              		.global	list_add
+ 311              		.syntax unified
+ 312              		.thumb
+ 313              		.thumb_func
+ 315              	list_add:
+ 316              	.LVL27:
+ 317              	.LFB4:
+ 144:Node_report/tool/list.c ****     struct list *l;
+ 318              		.loc 1 144 1 is_stmt 1 view -0
+ 319              		.cfi_startproc
+ 320              		@ args = 0, pretend = 0, frame = 0
+ 321              		@ frame_needed = 0, uses_anonymous_args = 0
+ 144:Node_report/tool/list.c ****     struct list *l;
+ 322              		.loc 1 144 1 is_stmt 0 view .LVU85
+ 323 0000 38B5     		push	{r3, r4, r5, lr}
+ 324              	.LCFI0:
+ 325              		.cfi_def_cfa_offset 16
+ 326              		.cfi_offset 3, -16
+ 327              		.cfi_offset 4, -12
+ 328              		.cfi_offset 5, -8
+ 329              		.cfi_offset 14, -4
+ 330 0002 0546     		mov	r5, r0
+ 331 0004 0C46     		mov	r4, r1
+ 145:Node_report/tool/list.c **** 
+ 332              		.loc 1 145 5 is_stmt 1 view .LVU86
+ 148:Node_report/tool/list.c **** 
+ 333              		.loc 1 148 5 view .LVU87
+ 334 0006 FFF7FEFF 		bl	list_remove
+ 335              	.LVL28:
+ 150:Node_report/tool/list.c **** 
+ 336              		.loc 1 150 5 view .LVU88
+ 150:Node_report/tool/list.c **** 
+ 337              		.loc 1 150 33 is_stmt 0 view .LVU89
+ 338 000a 0023     		movs	r3, #0
+ 339 000c 2360     		str	r3, [r4]
+ 152:Node_report/tool/list.c **** 
+ 340              		.loc 1 152 5 is_stmt 1 view .LVU90
+ 152:Node_report/tool/list.c **** 
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 12
+
+
+ 341              		.loc 1 152 9 is_stmt 0 view .LVU91
+ 342 000e 2846     		mov	r0, r5
+ 343 0010 FFF7FEFF 		bl	list_tail
+ 344              	.LVL29:
+ 154:Node_report/tool/list.c ****     {
+ 345              		.loc 1 154 5 is_stmt 1 view .LVU92
+ 154:Node_report/tool/list.c ****     {
+ 346              		.loc 1 154 8 is_stmt 0 view .LVU93
+ 347 0014 08B1     		cbz	r0, .L27
+ 160:Node_report/tool/list.c ****     }
+ 348              		.loc 1 160 9 is_stmt 1 view .LVU94
+ 160:Node_report/tool/list.c ****     }
+ 349              		.loc 1 160 17 is_stmt 0 view .LVU95
+ 350 0016 0460     		str	r4, [r0]
+ 351              	.L23:
+ 162:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 352              		.loc 1 162 1 view .LVU96
+ 353 0018 38BD     		pop	{r3, r4, r5, pc}
+ 354              	.LVL30:
+ 355              	.L27:
+ 156:Node_report/tool/list.c ****     }
+ 356              		.loc 1 156 9 is_stmt 1 view .LVU97
+ 156:Node_report/tool/list.c ****     }
+ 357              		.loc 1 156 15 is_stmt 0 view .LVU98
+ 358 001a 2C60     		str	r4, [r5]
+ 359 001c FCE7     		b	.L23
+ 360              		.cfi_endproc
+ 361              	.LFE4:
+ 363              		.section	.text.list_push,"ax",%progbits
+ 364              		.align	1
+ 365              		.global	list_push
+ 366              		.syntax unified
+ 367              		.thumb
+ 368              		.thumb_func
+ 370              	list_push:
+ 371              	.LVL31:
+ 372              	.LFB5:
+ 168:Node_report/tool/list.c ****     /*  struct list *l;*/
+ 373              		.loc 1 168 1 is_stmt 1 view -0
+ 374              		.cfi_startproc
+ 375              		@ args = 0, pretend = 0, frame = 0
+ 376              		@ frame_needed = 0, uses_anonymous_args = 0
+ 168:Node_report/tool/list.c ****     /*  struct list *l;*/
+ 377              		.loc 1 168 1 is_stmt 0 view .LVU100
+ 378 0000 38B5     		push	{r3, r4, r5, lr}
+ 379              	.LCFI1:
+ 380              		.cfi_def_cfa_offset 16
+ 381              		.cfi_offset 3, -16
+ 382              		.cfi_offset 4, -12
+ 383              		.cfi_offset 5, -8
+ 384              		.cfi_offset 14, -4
+ 385 0002 0446     		mov	r4, r0
+ 386 0004 0D46     		mov	r5, r1
+ 172:Node_report/tool/list.c **** 
+ 387              		.loc 1 172 5 is_stmt 1 view .LVU101
+ 388 0006 FFF7FEFF 		bl	list_remove
+ 389              	.LVL32:
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 13
+
+
+ 174:Node_report/tool/list.c ****     *list = item;
+ 390              		.loc 1 174 5 view .LVU102
+ 174:Node_report/tool/list.c ****     *list = item;
+ 391              		.loc 1 174 35 is_stmt 0 view .LVU103
+ 392 000a 2368     		ldr	r3, [r4]
+ 174:Node_report/tool/list.c ****     *list = item;
+ 393              		.loc 1 174 33 view .LVU104
+ 394 000c 2B60     		str	r3, [r5]
+ 175:Node_report/tool/list.c **** }
+ 395              		.loc 1 175 5 is_stmt 1 view .LVU105
+ 175:Node_report/tool/list.c **** }
+ 396              		.loc 1 175 11 is_stmt 0 view .LVU106
+ 397 000e 2560     		str	r5, [r4]
+ 176:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 398              		.loc 1 176 1 view .LVU107
+ 399 0010 38BD     		pop	{r3, r4, r5, pc}
+ 176:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 400              		.loc 1 176 1 view .LVU108
+ 401              		.cfi_endproc
+ 402              	.LFE5:
+ 404              		.section	.text.list_length,"ax",%progbits
+ 405              		.align	1
+ 406              		.global	list_length
+ 407              		.syntax unified
+ 408              		.thumb
+ 409              		.thumb_func
+ 411              	list_length:
+ 412              	.LVL33:
+ 413              	.LFB9:
+ 275:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 276:Node_report/tool/list.c **** /**
+ 277:Node_report/tool/list.c ****  * Get the length of a list.
+ 278:Node_report/tool/list.c ****  *
+ 279:Node_report/tool/list.c ****  * This function counts the number of elements on a specified list.
+ 280:Node_report/tool/list.c ****  *
+ 281:Node_report/tool/list.c ****  * \param list The list.
+ 282:Node_report/tool/list.c ****  * \return The length of the list.
+ 283:Node_report/tool/list.c ****  */
+ 284:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 285:Node_report/tool/list.c **** int list_length(list_t list)
+ 286:Node_report/tool/list.c **** {
+ 414              		.loc 1 286 1 is_stmt 1 view -0
+ 415              		.cfi_startproc
+ 416              		@ args = 0, pretend = 0, frame = 0
+ 417              		@ frame_needed = 0, uses_anonymous_args = 0
+ 418              		@ link register save eliminated.
+ 287:Node_report/tool/list.c ****     struct list *l;
+ 419              		.loc 1 287 5 view .LVU110
+ 288:Node_report/tool/list.c ****     int n = 0;
+ 420              		.loc 1 288 5 view .LVU111
+ 289:Node_report/tool/list.c **** 
+ 290:Node_report/tool/list.c ****     for (l = *list; l != NULL; l = l->next)
+ 421              		.loc 1 290 5 view .LVU112
+ 422              		.loc 1 290 12 is_stmt 0 view .LVU113
+ 423 0000 0368     		ldr	r3, [r0]
+ 424              	.LVL34:
+ 288:Node_report/tool/list.c ****     int n = 0;
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 14
+
+
+ 425              		.loc 1 288 9 view .LVU114
+ 426 0002 0020     		movs	r0, #0
+ 427              	.LVL35:
+ 428              		.loc 1 290 5 view .LVU115
+ 429 0004 01E0     		b	.L31
+ 430              	.LVL36:
+ 431              	.L32:
+ 291:Node_report/tool/list.c ****     {
+ 292:Node_report/tool/list.c ****         ++n;
+ 432              		.loc 1 292 9 is_stmt 1 discriminator 3 view .LVU116
+ 433 0006 0130     		adds	r0, r0, #1
+ 434              	.LVL37:
+ 290:Node_report/tool/list.c ****     {
+ 435              		.loc 1 290 34 discriminator 3 view .LVU117
+ 436 0008 1B68     		ldr	r3, [r3]
+ 437              	.LVL38:
+ 438              	.L31:
+ 290:Node_report/tool/list.c ****     {
+ 439              		.loc 1 290 23 discriminator 1 view .LVU118
+ 440 000a 002B     		cmp	r3, #0
+ 441 000c FBD1     		bne	.L32
+ 293:Node_report/tool/list.c ****     }
+ 294:Node_report/tool/list.c **** 
+ 295:Node_report/tool/list.c ****     return n;
+ 442              		.loc 1 295 5 view .LVU119
+ 296:Node_report/tool/list.c **** }
+ 443              		.loc 1 296 1 is_stmt 0 view .LVU120
+ 444 000e 7047     		bx	lr
+ 445              		.cfi_endproc
+ 446              	.LFE9:
+ 448              		.section	.text.list_insert,"ax",%progbits
+ 449              		.align	1
+ 450              		.global	list_insert
+ 451              		.syntax unified
+ 452              		.thumb
+ 453              		.thumb_func
+ 455              	list_insert:
+ 456              	.LVL39:
+ 457              	.LFB10:
+ 297:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 298:Node_report/tool/list.c **** /**
+ 299:Node_report/tool/list.c ****  * \brief      Insert an item after a specified item on the list
+ 300:Node_report/tool/list.c ****  * \param list The list
+ 301:Node_report/tool/list.c ****  * \param previtem The item after which the new item should be inserted
+ 302:Node_report/tool/list.c ****  * \param newitem  The new item that is to be inserted
+ 303:Node_report/tool/list.c ****  * \author     Adam Dunkels
+ 304:Node_report/tool/list.c ****  *
+ 305:Node_report/tool/list.c ****  *             This function inserts an item right after a specified
+ 306:Node_report/tool/list.c ****  *             item on the list. This function is useful when using
+ 307:Node_report/tool/list.c ****  *             the list module to ordered lists.
+ 308:Node_report/tool/list.c ****  *
+ 309:Node_report/tool/list.c ****  *             If previtem is NULL, the new item is placed at the
+ 310:Node_report/tool/list.c ****  *             start of the list.
+ 311:Node_report/tool/list.c ****  *
+ 312:Node_report/tool/list.c ****  */
+ 313:Node_report/tool/list.c **** void list_insert(list_t list, void *previtem, void *newitem)
+ 314:Node_report/tool/list.c **** {
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 15
+
+
+ 458              		.loc 1 314 1 is_stmt 1 view -0
+ 459              		.cfi_startproc
+ 460              		@ args = 0, pretend = 0, frame = 0
+ 461              		@ frame_needed = 0, uses_anonymous_args = 0
+ 462              		.loc 1 314 1 is_stmt 0 view .LVU122
+ 463 0000 08B5     		push	{r3, lr}
+ 464              	.LCFI2:
+ 465              		.cfi_def_cfa_offset 8
+ 466              		.cfi_offset 3, -8
+ 467              		.cfi_offset 14, -4
+ 315:Node_report/tool/list.c ****     if (previtem == NULL)
+ 468              		.loc 1 315 5 is_stmt 1 view .LVU123
+ 469              		.loc 1 315 8 is_stmt 0 view .LVU124
+ 470 0002 21B1     		cbz	r1, .L37
+ 471 0004 0B46     		mov	r3, r1
+ 316:Node_report/tool/list.c ****     {
+ 317:Node_report/tool/list.c ****         list_push(list, newitem);
+ 318:Node_report/tool/list.c ****     }
+ 319:Node_report/tool/list.c ****     else
+ 320:Node_report/tool/list.c ****     {
+ 321:Node_report/tool/list.c **** 
+ 322:Node_report/tool/list.c ****         ((struct list *)newitem)->next = ((struct list *)previtem)->next;
+ 472              		.loc 1 322 9 is_stmt 1 view .LVU125
+ 473              		.loc 1 322 67 is_stmt 0 view .LVU126
+ 474 0006 0968     		ldr	r1, [r1]
+ 475              	.LVL40:
+ 476              		.loc 1 322 40 view .LVU127
+ 477 0008 1160     		str	r1, [r2]
+ 323:Node_report/tool/list.c ****         ((struct list *)previtem)->next = newitem;
+ 478              		.loc 1 323 9 is_stmt 1 view .LVU128
+ 479              		.loc 1 323 41 is_stmt 0 view .LVU129
+ 480 000a 1A60     		str	r2, [r3]
+ 481              	.LVL41:
+ 482              	.L33:
+ 324:Node_report/tool/list.c ****     }
+ 325:Node_report/tool/list.c **** }
+ 483              		.loc 1 325 1 view .LVU130
+ 484 000c 08BD     		pop	{r3, pc}
+ 485              	.LVL42:
+ 486              	.L37:
+ 317:Node_report/tool/list.c ****     }
+ 487              		.loc 1 317 9 is_stmt 1 view .LVU131
+ 488 000e 1146     		mov	r1, r2
+ 489              	.LVL43:
+ 317:Node_report/tool/list.c ****     }
+ 490              		.loc 1 317 9 is_stmt 0 view .LVU132
+ 491 0010 FFF7FEFF 		bl	list_push
+ 492              	.LVL44:
+ 317:Node_report/tool/list.c ****     }
+ 493              		.loc 1 317 9 view .LVU133
+ 494 0014 FAE7     		b	.L33
+ 495              		.cfi_endproc
+ 496              	.LFE10:
+ 498              		.section	.text.list_item_next,"ax",%progbits
+ 499              		.align	1
+ 500              		.global	list_item_next
+ 501              		.syntax unified
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 16
+
+
+ 502              		.thumb
+ 503              		.thumb_func
+ 505              	list_item_next:
+ 506              	.LVL45:
+ 507              	.LFB11:
+ 326:Node_report/tool/list.c **** /*---------------------------------------------------------------------------*/
+ 327:Node_report/tool/list.c **** /**
+ 328:Node_report/tool/list.c ****  * \brief      Get the next item following this item
+ 329:Node_report/tool/list.c ****  * \param item A list item
+ 330:Node_report/tool/list.c ****  * \returns    A next item on the list
+ 331:Node_report/tool/list.c ****  *
+ 332:Node_report/tool/list.c ****  *             This function takes a list item and returns the next
+ 333:Node_report/tool/list.c ****  *             item on the list, or NULL if there are no more items on
+ 334:Node_report/tool/list.c ****  *             the list. This function is used when iterating through
+ 335:Node_report/tool/list.c ****  *             lists.
+ 336:Node_report/tool/list.c ****  */
+ 337:Node_report/tool/list.c **** void *
+ 338:Node_report/tool/list.c **** list_item_next(void *item)
+ 339:Node_report/tool/list.c **** {
+ 508              		.loc 1 339 1 is_stmt 1 view -0
+ 509              		.cfi_startproc
+ 510              		@ args = 0, pretend = 0, frame = 0
+ 511              		@ frame_needed = 0, uses_anonymous_args = 0
+ 512              		@ link register save eliminated.
+ 340:Node_report/tool/list.c ****     return item == NULL ? NULL : ((struct list *)item)->next;
+ 513              		.loc 1 340 5 view .LVU135
+ 514              		.loc 1 340 32 is_stmt 0 view .LVU136
+ 515 0000 08B1     		cbz	r0, .L40
+ 516              		.loc 1 340 32 discriminator 1 view .LVU137
+ 517 0002 0068     		ldr	r0, [r0]
+ 518              	.LVL46:
+ 519              		.loc 1 340 32 discriminator 1 view .LVU138
+ 520 0004 7047     		bx	lr
+ 521              	.LVL47:
+ 522              	.L40:
+ 341:Node_report/tool/list.c **** }
+ 523              		.loc 1 341 1 view .LVU139
+ 524 0006 7047     		bx	lr
+ 525              		.cfi_endproc
+ 526              	.LFE11:
+ 528              		.text
+ 529              	.Letext0:
+ 530              		.file 2 "Node_report/tool/list.h"
+ARM GAS  C:\Users\user\AppData\Local\Temp\ccxUeY0l.s 			page 17
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 list.c
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:19     .text.list_init:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:25     .text.list_init:00000000 list_init
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:43     .text.list_head:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:49     .text.list_head:00000000 list_head
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:67     .text.list_copy:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:73     .text.list_copy:00000000 list_copy
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:92     .text.list_tail:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:98     .text.list_tail:00000000 list_tail
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:134    .text.list_chop:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:140    .text.list_chop:00000000 list_chop
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:197    .text.list_pop:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:203    .text.list_pop:00000000 list_pop
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:234    .text.list_remove:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:240    .text.list_remove:00000000 list_remove
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:309    .text.list_add:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:315    .text.list_add:00000000 list_add
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:364    .text.list_push:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:370    .text.list_push:00000000 list_push
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:405    .text.list_length:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:411    .text.list_length:00000000 list_length
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:449    .text.list_insert:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:455    .text.list_insert:00000000 list_insert
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:499    .text.list_item_next:00000000 $t
+C:\Users\user\AppData\Local\Temp\ccxUeY0l.s:505    .text.list_item_next:00000000 list_item_next
+
+NO UNDEFINED SYMBOLS
