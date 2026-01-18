@@ -3,13 +3,11 @@
 
 #include "node_report.h"
 
-#ifdef __cplusplus
-extern "C"
-{
-#endif
+/**测试函数 */
+void node_report_test_tick(void);
 
-#ifdef __cplusplus
-}
-#endif
+void node_report_init(void);
+
+void node_report_poll(void);
 
 #endif
