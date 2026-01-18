@@ -2,50 +2,62 @@
 
 #include "stdio.h"
 
-static uint32_t tick;
+#include "list.h"
 
-struct node_report_t status_node;
-struct vtimer status_vtimer;
+LIST(node_report_list);
 
-static struct node_report_t report_buf[10];
-static uint8_t report_buf_index;
-
-void node_report_test_tick(void)
+/**
+ * @function:   node_report_list_init
+ * @brief:      节点上报列表初始化
+ */
+void node_report_list_init(void)
 {
-    tick++;
+    list_init(node_report_list);
 }
 
-uint8_t get_tick_to_status(void)
+/**
+ * @function:   node_report_list_add
+ * @breif:      节点上报列表添加
+ */
+void node_report_list_add(struct node_report_t *node, struct vtimer *_vtimer, node_type type, uint32_t indx, uint32_t timeout, uint8_t (*report_flag_fn)(void), void (*callback)(void))
 {
-    return ((tick % 1000) == 0);
+    node->_vtimer = _vtimer;
+    node->node_report_type = type;
+    node->report_flag = report_flag_fn;
+    node->node_index = indx;
+    vtimer_set(node->_vtimer, timeout);
+    node->report_callback = callback;
+
+    list_add(node_report_list, node);
 }
 
-void node_report_callback(void)
+/**
+ * @function:   node_report_list_poll
+ * @breif:      节点上报列表轮询
+ * @note:       取决于标志位什么时候改变
+ */
+void node_report_list_poll(void)
 {
-    printf("time out report\r\n");
-}
+    struct node_report_t *node = list_head(node_report_list);
 
-void node_report_init(void)
-{
-    NODE_REPORT_INIT(status_node,
-                     status_vtimer,
-                     NORMAL_REPORT,
-                     0,
-                     1000,
-                     get_tick_to_status,
-                     node_report_callback);
-
-    report_buf[report_buf_index++] = status_node;
-}
-
-void node_report_poll(void)
-{
-    for (uint8_t i = 0; i < report_buf_index; i++)
+    while (node)
     {
-        if (vtimer_expire(report_buf[i]._vtimer) && report_buf[i].report_flag())
+        if (vtimer_expire(node->_vtimer) && node->report_flag())
         {
-            report_buf[i].report_callback();
-            vtimer_update(report_buf[i]._vtimer);
+            node->report_callback();
+            vtimer_update(node->_vtimer);
         }
+
+        node = list_item_next(node);
     }
+}
+
+/**
+ * @function：report_all_time_accept
+ * @breif:      允许一直上报，就是定时报
+ */
+
+uint8_t report_all_time_accept(void)
+{
+    return 1;
 }

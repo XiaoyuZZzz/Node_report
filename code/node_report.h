@@ -22,7 +22,6 @@ struct node_report_t
     struct vtimer *_vtimer;
     /* 消息发送条件是否满足 */
     uint8_t (*report_flag)(void);
-
     /* 发送消息执行的回调函数*/
     void (*report_callback)(void);
 };

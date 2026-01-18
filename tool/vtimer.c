@@ -1,5 +1,7 @@
 #include "vtimer.h"
 
+#define TIME_MAX 0xFFFFFFFFul
+
 /**
  * @brief:  设置定时器
  */
@@ -14,7 +16,14 @@ void vtimer_set(struct vtimer *p_timer, unsigned int timeout)
  */
 uint8_t vtimer_expire(struct vtimer *p_timer)
 {
-    return (HAL_GetTick() - p_timer->time_start) >= p_timer->time_out;
+    if (HAL_GetTick() < p_timer->time_start)
+    {
+        return (HAL_GetTick() + (TIME_MAX - p_timer->time_start) >= p_timer->time_out);
+    }
+    else
+    {
+        return (HAL_GetTick() - p_timer->time_start) >= p_timer->time_out;
+    }
 }
 
 void vtimer_update(struct vtimer *p_timer)
